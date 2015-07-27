@@ -1,2 +1,17 @@
 ---
 # tasks file for roles/bootstrap
+
+- name: set hostname
+  sudo: yes
+  hostname: name={{ hostname }}
+  sudo: yes
+  tags: bootstrap
+  
+- name: fix up /etc/hosts
+  lineinfile: >
+      dest=/etc/hosts 
+      regexp='.*{{ hostname }}$'
+      line='{{ ansible_default_ipv4.address }}\t\t{{ fqdn }} {{ hostname }}\n' 
+      state=present
+  sudo: yes
+  tags: bootstrap
