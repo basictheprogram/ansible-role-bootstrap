@@ -16,7 +16,6 @@
 - name: core packages  (apt)
   apt: name={{ item }} state=present
   with_items:
-      - bash
       - bind9-host
       - deborphan
       - git-core
@@ -29,5 +28,4 @@
       - resolvconf
       - rsyslog
       - ssh
-      - vim
   tags: bootstrap
