@@ -27,4 +27,5 @@ A list of other roles hosted on Galaxy should go here, plus any details in regar
 BSD
 
 ## Author Information ##
-An optional section for the role authors to include contact information, or a website (HTML is not allowed).
+[Real Time Enterprises Inc.](http://www.real-time.com), 
+[Bob Tanner](https://github.com/basictheprogram)
