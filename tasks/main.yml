@@ -5,6 +5,23 @@
   hostname: name={{ hostname }}
   tags: bootstrap
 
+- name: bootstrap packages (apt)
+  apt: name={{ item }} state=present
+  with_items:
+      - bind9-host
+      - deborphan
+      - git-core
+      - iptables
+      - localepurge
+      - ntp
+      - python
+      - python-simplejson
+      - traceroute
+      - resolvconf
+      - rsyslog
+      - ssh
+  tags: bootstrap
+
 - name: set locale
   command: "/usr/sbin/update-locale LANG={{ locale }}"
   register: result
@@ -35,19 +52,3 @@
       state=present
   tags: bootstrap
 
-- name: bootstrap packages (apt)
-  apt: name={{ item }} state=present
-  with_items:
-      - bind9-host
-      - deborphan
-      - git-core
-      - iptables
-      - localepurge
-      - ntp
-      - python
-      - python-simplejson
-      - traceroute
-      - resolvconf
-      - rsyslog
-      - ssh
-  tags: bootstrap
