@@ -17,7 +17,6 @@
       - python-simplejson
       - traceroute
       - resolvconf
-      - rsyslog
       - ssh
   tags: bootstrap
 
