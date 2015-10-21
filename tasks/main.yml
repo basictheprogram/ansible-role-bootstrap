@@ -52,11 +52,12 @@
 
 - name: other important hosts in /etc/hosts
   lineinfile: >
-      dest=/etc/hosts 
+      dest='/etc/hosts'
       regexp='.*{{ item.hostname }}$'
       line='{{ item.address }}          {{ item.hostname }}' 
-      state=present
+      state='present'
+  when: item.hostname is defined
   with_items:
       - '{{ etc_hosts }}'
   tags: bootstrap
-  
+
