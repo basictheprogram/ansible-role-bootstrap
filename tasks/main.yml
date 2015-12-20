@@ -5,6 +5,11 @@
   hostname: name={{ hostname }}
   tags: bootstrap
 
+- name: package update (apt)
+  apt: update_cache=yes cache_valid_time=3600
+  always_run: yes
+  tags: bootstrap
+  
 - name: bootstrap packages (apt)
   apt: name={{ item }} state=present
   with_items:
