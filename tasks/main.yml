@@ -51,7 +51,7 @@
   lineinfile: >
       dest=/etc/hosts 
       regexp='.*{{ hostname }}$'
-      line='{{ ansible_default_ipv4.address }}           {{ fqdn }} {{ hostname }}' 
+      line='{{ ansible_default_ipv4.address }}           {{ bootstrap_fqdn }} {{ hostname }}' 
       state=present
   tags: bootstrap
 
