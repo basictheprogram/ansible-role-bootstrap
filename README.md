@@ -22,7 +22,7 @@ A list of other roles hosted on Galaxy should go here, plus any details in regar
 ````
 - hosts: servers
   roles:
-    - { role: bootstrap, sudo: yes }
+    - { role: bootstrap, become: yes }
 ```
 
 ## License ##
