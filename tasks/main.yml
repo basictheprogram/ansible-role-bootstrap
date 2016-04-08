@@ -3,19 +3,19 @@
 
 - name: set hostname
   hostname: >
-      name={{ bootstrap_hostname }}
+      name="{{ bootstrap_hostname }}"
   tags: bootstrap
 
 - name: package update (apt)
   apt: >
       update_cache="yes" 
       cache_valid_time="3600"
-  always_run: yes
+  always_run: "yes"
   tags: bootstrap
   
 - name: bootstrap packages (apt)
   apt: >
-      name={{ item }} 
+      name={{ item }}
       state="present"
   with_items:
       - deborphan
@@ -53,20 +53,20 @@
   
 - name: own IP in /etc/hosts
   lineinfile: >
-      dest="/etc/hosts "
+      dest="/etc/hosts"
       regexp=".*{{ bootstrap_hostname }}$"
-      line='{{ ansible_default_ipv4.address }}           {{ bootstrap_fqdn }} {{ bootstrap_hostname }}' 
+      line="{{ ansible_default_ipv4.address }}           {{ bootstrap_fqdn }} {{ bootstrap_hostname }}"
       state="present"
   tags: bootstrap
 
 - name: other important hosts in /etc/hosts
   lineinfile: >
-      dest='/etc/hosts'
-      regexp='.*{{ item.hostname }}$'
-      line='{{ item.address }}          {{ item.hostname }}' 
-      state='present'
+      dest="/etc/hosts"
+      regexp=".*{{ item.hostname }}$"
+      line="{{ item.address }}          {{ item.hostname }}"
+      state="present"
   when: item.hostname is defined
   with_items:
-      - '{{ etc_hosts }}'
+      - "{{ etc_hosts }}"
   tags: bootstrap
 

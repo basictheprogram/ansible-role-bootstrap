@@ -9,9 +9,9 @@ A description of the settable variables for this role should go here, including 
 
 Available variable are listed below:
 ````
-hostname: ""
-domainname: ""
-fqdn: "{{ hostname }}.{{ domainname }}"
+bootstrap_hostname: ""
+bootstrap_domainname: ""
+bootstrap_fqdn: "{{ bootstrap_hostname }}.{{ bootstrap_domainname }}"
 locale: "en_US.UTF-8"
 timezone: "America/Chicago"
 ````
