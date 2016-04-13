@@ -1,6 +1,11 @@
 ---
 # tasks file for roles/bootstrap
-
+- name: dump all vars
+  template: > 
+      src="templates/dumpall.j2" 
+      dest="/tmp/ansible.all"
+  tags: bootstrap
+  
 - name: set hostname
   hostname: >
       name="{{ bootstrap_hostname }}"
@@ -70,8 +75,3 @@
       - "{{ etc_hosts }}"
   tags: bootstrap
 
-- name: dump all vars
-  template: > 
-      src="templates/dumpall.j2" 
-      dest="/tmp/ansible.all"
-  tags: bootstrap
