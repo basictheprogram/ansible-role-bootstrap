@@ -33,32 +33,10 @@
       result.rc == 0 and ("No news is good news" in result.stderr)
   tags: bootstrap
 
-- name: set /etc/localtime
-  file: >
-      src="/usr/share/zoneinfo/{{  bootstrap_timezone }}"
-      dest="/etc/localtime"
-  tags: bootstrap
-
 - name: set /etc/timezone
   template: >
       src="etc/timezone.j2"
       dest="/etc/timezone"
-  notify: update tzdata
+  notify: 
+      - update tzdata
   tags: bootstrap
-
-# man passwd(1) for details on --lock  Note that this does not disable 
-# the account. The user may still be able to login using another 
-# authentication token (e.g. an SSH key).
-#
-- name: lock Ansible management account
-  shell: "/usr/bin/passwd -l {{ item.username }}"
-  register: result
-  failed_when: >
-      result.rc != 0
-  changed_when: >
-      result.rc == 0 and ("Gonna always change" in result.stderr)
-  with_items:
-      - "{{ management_user }}"
-  when: ansible_distribution != 'OpenIndiana'
-  tags: bootstrap
-
