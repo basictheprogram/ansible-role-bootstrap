@@ -1,93 +1,13 @@
 ---
 # tasks file for roles/bootstrap
+
 - name: dump all vars
   template: > 
       src="templates/dumpall.j2" 
       dest="/tmp/ansible.all"
   tags: bootstrap
-  
-- name: set hostname
-  hostname: >
-      name="{{ bootstrap_hostname }}"
-  tags: bootstrap
 
-- name: package update (apt)
-  apt: >
-      update_cache="yes" 
-      cache_valid_time="3600"
-  always_run: "yes"
-  tags: bootstrap
-  
-- name: bootstrap packages (apt)
-  apt: >
-      name={{ item }}
-      state="present"
-  with_items:
-      - deborphan
-      - git-core
-      - iptables
-      - localepurge
-      - ntp
-      - python
-      - python-simplejson
-      - traceroute
-      - ssh
-  tags: bootstrap
-
-- name: set locale
-  command: "/usr/sbin/update-locale LANG={{ locale }}"
-  register: result
-  failed_when: >
-      result.rc != 0
-  changed_when: >
-      result.rc == 0 and ("No news is good news" in result.stderr)
-  tags: bootstrap
-
-- name: set /etc/localtime
-  file: >
-      src="/usr/share/zoneinfo/{{ timezone }}"
-      dest="/etc/localtime"
-  tags: bootstrap
-
-- name: set /etc/timezone
-  template: >
-      src="etc/timezone.j2"
-      dest="/etc/timezone"
-  notify: update tzdata
-  tags: bootstrap
-  
-- name: own IP in /etc/hosts
-  lineinfile: >
-      dest="/etc/hosts"
-      regexp=".*{{ bootstrap_hostname }}$"
-      line="{{ ansible_default_ipv4.address }}           {{ bootstrap_fqdn }} {{ bootstrap_hostname }}"
-      state="present"
-  tags: bootstrap
-
-- name: other important hosts in /etc/hosts
-  lineinfile: >
-      dest="/etc/hosts"
-      regexp=".*{{ item.hostname }}$"
-      line="{{ item.address }}          {{ item.hostname }}"
-      state="present"
-  when: item.hostname is defined
-  with_items:
-      - "{{ etc_hosts }}"
-  tags: bootstrap
-
-# man passwd(1) for details on --lock  Note that this does not disable 
-# the account. The user may still be able to login using another 
-# authentication token (e.g. an SSH key).
-#
-- name: lock Ansible management account
-  shell: "/usr/bin/passwd -l {{ item.username }}"
-  register: result
-  failed_when: >
-      result.rc != 0
-  changed_when: >
-      result.rc == 0 and ("Gonna always change" in result.stderr)
-  with_items:
-      - "{{ management_user }}"
-  when: ansible_distribution != 'OpenIndiana'
-  tags: bootstrap
-
+- include: debian.yml
+  when: ansible_os_family == 'Debian'
+- include: suse.yml
+  when: ansible_os_family == 'Suse' or ansible_os_family == 'openSUSE'
