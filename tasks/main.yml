@@ -33,5 +33,5 @@
       state="present"
   when: item.hostname is defined
   with_items:
-      - "{{ etc_hosts }}"
+      - "{{  bootstrap_etc_hosts }}"
   tags: bootstrap
