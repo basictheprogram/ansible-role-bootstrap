@@ -1,11 +1,6 @@
 ---
 # tasks file for roles/bootstrap
 
-- name: set hostname
-  hostname: >
-      name="{{ bootstrap_hostname }}"
-  tags: bootstrap
-
 - name: package update (apt)
   apt: >
       update_cache="yes" 
