@@ -17,6 +17,12 @@
 - include: suse.yml
   when: ansible_os_family == 'Suse' or ansible_os_family == 'openSUSE'
 
+- name: set /etc/localtime
+  file: >
+      src="/usr/share/zoneinfo/{{  bootstrap_timezone }}"
+      dest="/etc/localtime"
+  tags: bootstrap
+  
 - name: own IP in /etc/hosts
   lineinfile: >
       dest="/etc/hosts"
@@ -35,3 +41,20 @@
   with_items:
       - "{{  bootstrap_etc_hosts }}"
   tags: bootstrap
+
+# man passwd(1) for details on --lock  Note that this does not disable 
+# the account. The user may still be able to login using another 
+# authentication token (e.g. an SSH key).
+#
+- name: lock Ansible management account
+  shell: "/usr/bin/passwd -l {{ item.username }}"
+  register: result
+  failed_when: >
+      result.rc != 0
+  changed_when: >
+      False
+  with_items:
+      - "{{ management_user }}"
+  when: ansible_distribution != 'OpenIndiana'
+  tags: bootstrap
+
