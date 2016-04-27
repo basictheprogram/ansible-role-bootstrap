@@ -9,11 +9,18 @@ A description of the settable variables for this role should go here, including 
 
 Available variable are listed below:
 ````
-bootstrap_hostname: ""
-bootstrap_domainname: ""
+bootstrap_hostname: "host0"
+bootstrap_domainname: "domain.com"
 bootstrap_fqdn: "{{ bootstrap_hostname }}.{{ bootstrap_domainname }}"
-locale: "en_US.UTF-8"
-timezone: "America/Chicago"
+
+bootstrap_locale: "en_US.UTF-8"
+bootstrap_timezone: "America/Chicago"
+
+bootstrap_etc_hosts:
+    - hostname: "host1.domain.com"
+      address: "192.168.100.1"
+    - hostname: "host2.domain.com"
+      address: "192.168.100.2"
 ````
 ## Dependencies ##
 A list of other roles hosted on Galaxy should go here, plus any details in regards to parameters that may need to be set for other roles, or variables that are used from other roles.
