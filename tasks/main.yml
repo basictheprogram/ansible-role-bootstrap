@@ -7,6 +7,11 @@
       dest="/tmp/ansible.all"
   tags: bootstrap
 
+- name: set hostname
+  hostname: >
+      name="{{ bootstrap_hostname }}"
+  tags: bootstrap
+
 - include: debian.yml
   when: ansible_os_family == 'Debian'
 - include: suse.yml
