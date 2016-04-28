@@ -13,6 +13,7 @@
       - python-simplejson
       - traceroute
       - openssh
+      - man
   tags: bootstrap
 
 - name: set locale
