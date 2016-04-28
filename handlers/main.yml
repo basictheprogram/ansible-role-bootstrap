@@ -7,13 +7,6 @@
   failed_when: >
       result.rc != 0
   changed_when: >
-      result.rc == 0 and ("No news is good news" in result.stderr)
+      False
   tags: bootstrap
-  
-- name: update grub2
-  command: "/usr/sbin/update-grub2"
-  register: results
-  failed_when: >
-      result.rc != 0
-  changed_when: >
-      result.rc == 0 and ("No news is good news" in result.stderr)
+ 
