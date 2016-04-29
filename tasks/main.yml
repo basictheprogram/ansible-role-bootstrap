@@ -57,4 +57,3 @@
       - "{{ management_user }}"
   when: ansible_distribution != 'OpenIndiana'
   tags: bootstrap
-
