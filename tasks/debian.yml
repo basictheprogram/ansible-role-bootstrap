@@ -28,10 +28,8 @@
 - name: set locale
   command: "/usr/sbin/update-locale LANG={{ bootstrap_locale }}"
   register: result
-  failed_when: >
-      result.rc != 0
-  changed_when: >
-      False
+  failed_when: result.rc != 0
+  changed_when: False
   tags: bootstrap
 
 - name: set /etc/timezone
