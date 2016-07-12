@@ -2,14 +2,14 @@
 # tasks file for roles/bootstrap
 
 - name: dump all vars
-  template: > 
-      src="templates/dumpall.j2" 
-      dest="/tmp/ansible.all"
+  template: 
+      src: "dumpall.j2"
+      dest: "/tmp/ansible.all"
   tags: bootstrap
 
 - name: set hostname
-  hostname: >
-      name="{{ bootstrap_hostname }}"
+  hostname:
+      name: "{{ bootstrap_hostname }}"
   tags: bootstrap
 
 - include: debian.yml
@@ -18,25 +18,25 @@
   when: ansible_os_family == 'Suse' or ansible_os_family == 'openSUSE'
 
 - name: set /etc/localtime
-  file: >
-      src="/usr/share/zoneinfo/{{  bootstrap_timezone }}"
-      dest="/etc/localtime"
+  file:
+      src: "/usr/share/zoneinfo/{{  bootstrap_timezone }}"
+      dest: "/etc/localtime"
   tags: bootstrap
   
 - name: own IP in /etc/hosts
-  lineinfile: >
-      dest="/etc/hosts"
-      regexp=".*{{ bootstrap_hostname }}$"
-      line="{{ ansible_default_ipv4.address }}           {{ bootstrap_fqdn }} {{ bootstrap_hostname }}"
-      state="present"
+  lineinfile:
+      dest: "/etc/hosts"
+      regexp: ".*{{ bootstrap_hostname }}$"
+      line: "{{ ansible_default_ipv4.address }}           {{ bootstrap_fqdn }} {{ bootstrap_hostname }}"
+      state: "present"
   tags: bootstrap
 
 - name: other important hosts in /etc/hosts
-  lineinfile: >
-      dest="/etc/hosts"
-      regexp=".*{{ item.hostname }}$"
-      line="{{ item.address }}          {{ item.hostname }}"
-      state="present"
+  lineinfile:
+      dest: "/etc/hosts"
+      regexp: ".*{{ item.hostname }}$"
+      line: "{{ item.address }}          {{ item.hostname }}"
+      state: "present"
   when: item.hostname is defined
   with_items:
       - "{{  bootstrap_etc_hosts }}"
