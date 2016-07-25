@@ -2,9 +2,9 @@
 # tasks file for roles/bootstrap
 
 - name: bootstrap packages (zypper)
-  zypper: >
-      name={{ item }}
-      state="latest"
+  zypper:
+    name: "{{ item }}"
+    state: "latest"
   with_items:
       - git-core
       - iptables
@@ -16,7 +16,7 @@
   tags: bootstrap
 
 - name: set locale
-  template: >
-      src="etc/default/locale.j2"
-      dest="/etc/default/locale"
+  template:
+    src: "etc/default/locale.j2"
+    dest: "/etc/default/locale"
   tags: bootstrap
