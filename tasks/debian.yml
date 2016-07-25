@@ -3,26 +3,26 @@
 
 - name: package update (apt)
   apt:
-	update_cache: "yes" 
-	cache_valid_time: "3600"
-	autoremove: "yes"
+    update_cache: "yes"
+    cache_valid_time: "3600"
+    autoremove: "yes"
   check_mode: "yes"
   tags: bootstrap
   
 - name: bootstrap packages (apt)
   apt:
-	name: "{{ item }}"
-	state: "present"
+    name: "{{ item }}"
+    state: "present"
   with_items:
-	- deborphan
-	- git-core
-	- iptables
-	- localepurge
-	- ntp
-	- python
-	- python-simplejson
-	- traceroute
-	- ssh
+    - "deborphan"
+    - "git-core"
+    - "iptables"
+    - "localepurge"
+    - "ntp"
+    - "python"
+    - "python-simplejson"
+    - "traceroute"
+    - "ssh"
   tags: bootstrap
 
 - name: set locale
