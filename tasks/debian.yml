@@ -6,7 +6,6 @@
     update_cache: "yes"
     cache_valid_time: "3600"
     autoremove: "yes"
-  check_mode: "yes"
   tags: bootstrap
   
 - name: bootstrap packages (apt)
@@ -20,6 +19,7 @@
     - "localepurge"
     - "ntp"
     - "python"
+    - "python-apt"
     - "python-simplejson"
     - "traceroute"
     - "ssh"
