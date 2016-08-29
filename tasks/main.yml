@@ -51,6 +51,7 @@
   register: result
   failed_when: result.rc != 0
   changed_when: False
+  ignore_errors: yes
   with_items:
       - "{{ management_user }}"
   when: ansible_distribution != 'OpenIndiana'
