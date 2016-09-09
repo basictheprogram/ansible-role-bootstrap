@@ -6,5 +6,6 @@
   register: result
   failed_when: result.rc != 0
   changed_when: False
+  become: yes
   tags: bootstrap
  
