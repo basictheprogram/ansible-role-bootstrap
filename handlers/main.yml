@@ -8,4 +8,15 @@
   changed_when: False
   become: yes
   tags: bootstrap
- 
+
+- name: restart sshguard
+  service:
+    name: sshguard
+    state: restarted
+  tags: bootstrap
+
+- name: reload sshguard
+  service:
+    name: sshguard
+    state: reloaded
+  tags: bootstrap

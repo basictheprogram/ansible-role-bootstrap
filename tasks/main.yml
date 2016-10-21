@@ -41,3 +41,22 @@
   with_items:
       - "{{  bootstrap_etc_hosts }}"
   tags: bootstrap
+
+- name: check if sshguard installed
+  stat:
+    path: /etc/sshguard/whitelist
+  register: st
+  tags: bootstrap2
+
+- name: sshguard whitelist entries
+  lineinfile:
+    dest: /etc/sshguard/whitelist
+    regexp: '.*{{ item.ip }}.*$'
+    line: "{{ item.ip }}        # {{ item.comment }}"
+    state: present
+  with_items:
+    - "{{  bootstrap_sshguard_whitelist  }}"
+  when: st.stat is defined and st.stat.exists and bootstrap_sshguard_whitelist is defined
+  notify:
+    - reload sshguard
+  tags: bootstrap2
