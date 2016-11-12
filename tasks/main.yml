@@ -9,7 +9,10 @@
 
 - name: set hostname
   hostname:
-      name: "{{ bootstrap_hostname }}"
+    name: "{{ bootstrap_hostname }}"
+  notify:
+    - delete ssh host keys
+    - reconfigure openssh server
   tags: bootstrap
 
 - include: debian.yml
