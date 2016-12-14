@@ -45,6 +45,18 @@
       - "{{  bootstrap_etc_hosts }}"
   tags: bootstrap
 
+- name: disable ssh password authentication
+  lineinfile:
+    dest: /etc/ssh/sshd_config
+    regexp: '^#PasswordAuthentication(\s)*yes$'
+    line: 'PasswordAuthentication no'
+    backrefs: yes
+  when:
+    - ansible_lsb.major_release|int >= 16
+  notify:
+    - reload sshd
+  tags: bootstrap
+
 - name: check if sshguard installed
   stat:
     path: /etc/sshguard/whitelist
@@ -53,6 +65,7 @@
 
 - debug: msg="{{ bootstrap_sshguard_whitelist }}"
   when: bootstrap_sshguard_whitelist is defined
+  tags: bootstrap
 
 - name: sshguard whitelist entries
   lineinfile:

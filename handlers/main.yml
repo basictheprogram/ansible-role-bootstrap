@@ -21,6 +21,18 @@
     state: reloaded
   tags: bootstrap
 
+- name: reload sshd
+  service:
+    name: ssh
+    state: reloaded
+  tags: bootstrap
+
+- name: restart sshd
+  service:
+    name: sshd
+    state: restarted
+  tags: bootstreap
+  
 - name: delete ssh host keys
   file:
     path: "{{ item }}"
