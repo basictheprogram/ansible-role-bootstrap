@@ -23,7 +23,7 @@
 
 - name: reload sshd
   service:
-    name: ssh
+    name: sshd
     state: reloaded
   tags: bootstrap
 
