@@ -3,11 +3,20 @@
 #
 # Probably debian based docker images
 
-- name: dockery package update (apt)
+- name: docker package update (apt)
   apt:
     update_cache: "yes"
     cache_valid_time: "3600"
     autoremove: "yes"
+  tags: bootstrap
+
+- name: do not install suggested package
+  copy:
+    src: 00docker-defaults
+    dest: /etc/apt/apt.conf.d/00docker-defaults
+    owner: root
+    group: root
+    mode: 0644
   tags: bootstrap
 
 # Latest versions of Ubuntu image doesn't contain the tzdata package by default:
