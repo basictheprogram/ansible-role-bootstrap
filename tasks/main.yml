@@ -7,6 +7,18 @@
       dest: "/tmp/ansible.all"
   tags: bootstrap
 
+- name: dump all variables
+  template: 
+    src: dump_variables.j2
+    dest: /tmp/ansible_variables
+  tags: bootstrap
+
+- name: fetch all variables
+  fetch:
+    src: /tmp/ansible_variables
+    dest: "{{inventory_hostname}}_ansible_variables"
+  tags: bootstrap
+
 - name: set hostname
   hostname:
     name: "{{ bootstrap_hostname }}"
@@ -14,9 +26,10 @@
     - reconfigure openssh server
   tags: bootstrap
 
-- include: debian.yml
+- import_tasks: debian.yml
   when: ansible_os_family == 'Debian'
-- include: suse.yml
+
+- import_tasks: suse.yml
   when: ansible_os_family == 'Suse' or ansible_os_family == 'openSUSE'
 
 - name: set /etc/localtime
@@ -31,6 +44,7 @@
       regexp: ".*{{ bootstrap_hostname }}$"
       line: "{{ ansible_default_ipv4.address }}           {{ bootstrap_fqdn }} {{ bootstrap_hostname }}"
       state: "present"
+  when: ansible_virtualization_type != "docker" 
   tags: bootstrap
 
 - name: other important hosts in /etc/hosts
@@ -52,6 +66,7 @@
     backrefs: yes
   when:
     - ansible_lsb.major_release|int >= 16
+    - ansible_virtualization_type != "docker" 
   notify:
     - reload sshd
   tags: bootstrap

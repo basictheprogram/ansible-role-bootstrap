@@ -7,22 +7,33 @@
     cache_valid_time: "3600"
     autoremove: "yes"
   tags: bootstrap
-  
+
 - name: bootstrap packages (apt)
   apt:
     name: "{{ item }}"
     state: "present"
   with_items:
+    - "apt-utils"
     - "deborphan"
     - "git-core"
     - "iptables"
+    - "less"
+    - "locales"
     - "localepurge"
     - "ntp"
-    - "python"
-    - "python-apt"
-    - "python-simplejson"
     - "traceroute"
-    - "ssh"
+#    - "python-apt"
+#    - "python-simplejson"
+#    - "ssh"
+  tags: bootstrap
+
+
+- name: locale-gen
+  command: /usr/sbin/locale-gen {{ bootstrap_locale }}
+  register: result
+  failed_when: result.rc != 0
+  changed_when: False
+  when: ansible_virtualization_type == "docker" 
   tags: bootstrap
 
 - name: set locale
@@ -32,6 +43,17 @@
   changed_when: False
   tags: bootstrap
 
+# Latest versions of Ubuntu image doesn't contain the tzdata package by default:
+# docker-library/official-images#2852 (comment)
+# https://github.com/moby/moby/issues/12084
+#
+- name: install tzdata (apt)
+  apt:
+    name: tzdata
+    state: present
+  when: ansible_virtualization_type == "docker" 
+  tags: bootstrap
+  
 - name: set /etc/timezone
   template:
       src: "etc/timezone.j2"
