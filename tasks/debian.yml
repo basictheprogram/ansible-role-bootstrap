@@ -17,8 +17,6 @@
     - "deborphan"
     - "git-core"
     - "iptables"
-    - "less"
-    - "locales"
     - "localepurge"
     - "ntp"
     - "traceroute"

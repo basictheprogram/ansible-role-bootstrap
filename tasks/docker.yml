@@ -3,20 +3,30 @@
 #
 # Probably debian based docker images
 
-- name: locale-gen
-  command: /usr/sbin/locale-gen {{ bootstrap_locale }}
-  register: result
-  failed_when: result.rc != 0
-  changed_when: False
+- name: dockery package update (apt)
+  apt:
+    update_cache: "yes"
+    cache_valid_time: "3600"
+    autoremove: "yes"
   tags: bootstrap
 
 # Latest versions of Ubuntu image doesn't contain the tzdata package by default:
 # docker-library/official-images#2852 (comment)
 # https://github.com/moby/moby/issues/12084
 #
-- name: install tzdata (apt)
+- name: docker packages install (apt)
   apt:
-    name: tzdata
-    state: present
+    name: "{{ item }}"
+    state: "present"
+  with_items:
+    - "less"
+    - "locales"
+    - "tzdata"
   tags: bootstrap
-  
+
+- name: locale-gen
+  command: /usr/sbin/locale-gen {{ bootstrap_locale }}
+  register: result
+  failed_when: result.rc != 0
+  changed_when: False
+  tags: bootstrap

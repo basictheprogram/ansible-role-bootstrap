@@ -46,6 +46,5 @@
   failed_when: r.rc != 0
   when: 
     - ansible_os_family == 'Debian'
-    - ansible_virtualization_type != "docker" 
   tags: bootstrap
   
