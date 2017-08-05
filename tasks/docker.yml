@@ -26,10 +26,14 @@
 - name: docker packages install (apt)
   apt:
     name: "{{ item }}"
-    state: "present"
+    state: present
+    install_recommends: no
   with_items:
     - "less"
     - "locales"
+    - "python"
+    - "python-apt"
+    - "python-simplejson"
     - "tzdata"
   tags: bootstrap
 
