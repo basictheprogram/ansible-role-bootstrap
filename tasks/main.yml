@@ -1,6 +1,9 @@
 ---
 # tasks file for roles/bootstrap
 
+- import_tasks: docker.yml
+  when: ansible_virtualization_type == "docker"
+  
 - name: dump all vars
   template: 
       src: "dumpall.j2"
@@ -18,9 +21,6 @@
     src: /tmp/ansible_variables
     dest: "{{inventory_hostname}}_ansible_variables"
   tags: bootstrap
-
-- import_tasks: docker.yml
-  when: ansible_virtualization_type == "docker"
    
 - import_tasks: debian.yml
   when: ansible_os_family == 'Debian'

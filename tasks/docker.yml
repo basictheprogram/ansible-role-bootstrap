@@ -3,11 +3,9 @@
 #
 # Probably debian based docker images
 
-- name: docker package update (apt)
-  apt:
-    update_cache: "yes"
-    cache_valid_time: "3600"
-    autoremove: "yes"
+- name: include group_vars
+  include_vars:
+    dir: "/local-group-vars"
   tags: bootstrap
 
 - name: do not install suggested package
@@ -28,12 +26,15 @@
     name: "{{ item }}"
     state: present
     install_recommends: no
+    update_cache: "yes"
+#    cache_valid_time: "3600"
   with_items:
     - "less"
     - "locales"
     - "python"
     - "python-apt"
     - "python-simplejson"
+    - "rsync"
     - "tzdata"
   tags: bootstrap
 
