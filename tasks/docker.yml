@@ -3,10 +3,10 @@
 #
 # Probably debian based docker images
 
-- name: include group_vars
-  include_vars:
-    dir: "/local-group-vars"
-  tags: bootstrap
+#- name: include group_vars
+#  include_vars:
+#    dir: "/local-group-vars"
+#  tags: bootstrap
 
 - name: do not install suggested package
   copy:
@@ -39,7 +39,7 @@
   tags: bootstrap
 
 - name: locale-gen
-  command: /usr/sbin/locale-gen {{ bootstrap_locale }}
+  command: /usr/sbin/locale-gen {{ bootstrap_locale | default('en_US.UTF-8') }}
   register: result
   failed_when: result.rc != 0
   changed_when: False

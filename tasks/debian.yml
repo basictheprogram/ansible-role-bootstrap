@@ -27,7 +27,7 @@
   tags: bootstrap
 
 - name: set locale
-  command: "/usr/sbin/update-locale LANG={{ bootstrap_locale }}"
+  command: "/usr/sbin/update-locale LANG={{ bootstrap_locale | default('en_US.UTF-8') }}"
   register: result
   failed_when: result.rc != 0
   changed_when: False
