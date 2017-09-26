@@ -28,7 +28,8 @@
       regexp: ".*{{ bootstrap_hostname }}$"
       line: "{{ ansible_default_ipv4.address }}           {{ bootstrap_fqdn }} {{ bootstrap_hostname }}"
       state: "present"
-  when: ansible_virtualization_type != "docker" 
+  when: 
+    - ansible_virtualization_type != "docker" 
   tags: bootstrap
 
 - name: other important hosts in /etc/hosts
@@ -37,7 +38,9 @@
       regexp: ".*{{ item.hostname }}$"
       line: "{{ item.address }}          {{ item.hostname }}"
       state: "present"
-  when: item.hostname is defined
+  when: 
+    - bootstrap_etc_hosts is defined
+    - item.hostname is defined
   with_items:
       - "{{  bootstrap_etc_hosts }}"
   tags: bootstrap
@@ -59,10 +62,6 @@
   stat:
     path: /etc/sshguard/whitelist
   register: st
-  tags: bootstrap
-
-- debug: msg="{{ bootstrap_sshguard_whitelist }}"
-  when: bootstrap_sshguard_whitelist is defined
   tags: bootstrap
 
 - name: sshguard whitelist entries
