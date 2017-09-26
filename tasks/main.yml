@@ -13,6 +13,7 @@
 - name: set hostname
   hostname:
     name: "{{ bootstrap_hostname }}"
+  when: ansible_virtualization_type != "docker"
   tags: bootstrap
 
 - name: set /etc/localtime
