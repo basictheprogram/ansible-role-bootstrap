@@ -29,7 +29,6 @@
     update_cache: "yes"
 #    cache_valid_time: "3600"
   with_items:
-    - "net-tools"
     - "less"
     - "locales"
     - "python"
@@ -37,6 +36,7 @@
     - "python-simplejson"
     - "rsync"
     - "tzdata"
+    - "vim"
   tags: bootstrap
 
 - name: locale-gen

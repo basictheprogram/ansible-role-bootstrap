@@ -10,6 +10,8 @@
 - import_tasks: suse.yml
   when: ansible_os_family == 'Suse' or ansible_os_family == 'openSUSE'
 
+# For Docker containers set the hostname with the docker_container module
+#
 - name: set hostname
   hostname:
     name: "{{ bootstrap_hostname }}"
