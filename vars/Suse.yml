@@ -1,0 +1,11 @@
+---
+# vars file for roles/bootstrap
+
+bootstrap_packages:
+  - git-core
+  - iptables
+  - ntp
+  - python
+  - python-simplejson
+  - traceroute
+  - openssh

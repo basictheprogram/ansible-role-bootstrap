@@ -3,16 +3,8 @@
 
 - name: bootstrap packages (zypper)
   zypper:
-    name: "{{ item }}"
+    name: "{{ bootstrap_packages }}"
     state: "latest"
-  with_items:
-      - git-core
-      - iptables
-      - ntp
-      - python
-      - python-simplejson
-      - traceroute
-      - openssh
   tags: bootstrap
 
 - name: set locale
