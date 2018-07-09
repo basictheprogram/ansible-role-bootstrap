@@ -8,22 +8,13 @@
     autoremove: "yes"
   tags: bootstrap
 
+# See var/Debian.yml for bootstrap_packages
+#
 - name: bootstrap packages (apt)
   apt:
-    name: "{{ item }}"
+    name: "{{ bootstrap_packages }}"
     state: "present"
     install_recommends: no
-  with_items:
-    - "apt-utils"
-    - "deborphan"
-    - "git-core"
-    - "iptables"
-    - "localepurge"
-    - "ntp"
-    - "traceroute"
-#    - "python-apt"
-#    - "python-simplejson"
-    - "ssh"
   tags: bootstrap
 
 - name: set locale
