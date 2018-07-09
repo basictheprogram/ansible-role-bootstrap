@@ -6,8 +6,8 @@
   with_first_found:
     - "{{ ansible_distribution }}-{{ ansible_distribution_major_version}}.yml"
     - "{{ ansible_distribution }}.yml"
-  tags: virtual
-  
+  tags: bootstrap
+
 - import_tasks: docker.yml
   when: ansible_virtualization_type == "docker"
      
