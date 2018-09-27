@@ -1,0 +1,23 @@
+---
+# vars file for roles/bootstrap
+
+bootstrap_packages:
+  - "apt-utils"
+  - "deborphan"
+  - "git-core"
+  - "iptables"
+  - "localepurge"
+  - "ntp"
+  - "traceroute"
+#    - "python-apt"
+#    - "python-simplejson"
+  - "ssh"
+  - "ifupdown"
+   - "less"
+   - "locales"
+   - "python"
+   - "python-apt"
+   - "python-simplejson"
+   - "rsync"
+   - "tzdata"
+   - "vim"

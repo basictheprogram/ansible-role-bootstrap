@@ -23,21 +23,10 @@
 #
 - name: docker packages install (apt)
   apt:
-    name: "{{ item }}"
+    name: "{{ bootstrap_packages }}"
     state: present
     install_recommends: no
     update_cache: "yes"
-#    cache_valid_time: "3600"
-  with_items:
-    - "ifupdown"
-    - "less"
-    - "locales"
-    - "python"
-    - "python-apt"
-    - "python-simplejson"
-    - "rsync"
-    - "tzdata"
-    - "vim"
   tags: bootstrap
 
 - name: locale-gen

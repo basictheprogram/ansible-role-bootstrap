@@ -5,12 +5,23 @@
     msg: "{{ ansible_distribution_release }} {{ ansible_distribution }} {{ ansible_os_family }}"
   tags: bootstrap
 
-- name: gather os specific variables
+- name: gather OS specific variables
   include_vars: "{{ item }}"
   with_first_found:
     - "{{ ansible_distribution_release }}.yml"
     - "{{ ansible_distribution }}.yml"
     - "{{ ansible_os_family }}.yml"
+  tags: bootstrap
+
+- debug:
+    msg: "{{ ansible_virtualization_type }}"
+  tags: bootstrap
+
+- name: gather virtualization type variables
+  include_vars: "{{ item }}"
+  with_first_found:
+    - "{{ ansible_virtualization_type }}.yml"
+    - main.yml
   tags: bootstrap
 
 - import_tasks: docker.yml
