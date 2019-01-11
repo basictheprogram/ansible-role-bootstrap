@@ -1,7 +1,7 @@
 ---
 # vars file for roles/bootstrap
 
-bootstrap_packages:
+Debian_bootstrap_packages:
   - "apt-utils"
   - "deborphan"
   - "git-core"
@@ -9,6 +9,5 @@ bootstrap_packages:
   - "localepurge"
   - "ntp"
   - "traceroute"
-#    - "python-apt"
-#    - "python-simplejson"
+  - "python-apt"
   - "ssh"

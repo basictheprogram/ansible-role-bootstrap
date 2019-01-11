@@ -1,3 +1,4 @@
 ---
 # defaults file for roles/bootstrap
 
+bootstrap_packages: []

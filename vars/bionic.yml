@@ -1,0 +1,5 @@
+---
+# Ubuntu Bionic 18.04 vars file for roles/bootstrap
+
+bionic_bootstrap_packages:
+  - "ifupdown"
