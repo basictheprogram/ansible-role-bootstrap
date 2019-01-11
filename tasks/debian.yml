@@ -6,6 +6,7 @@
     update_cache: "yes"
     cache_valid_time: "3600"
     autoremove: "yes"
+    force_apt_get: yes
   tags: bootstrap
 
 # See var/Debian.yml for bootstrap_packages
@@ -15,6 +16,7 @@
     name: "{{ bootstrap_packages }}"
     state: "present"
     install_recommends: no
+    force_apt_get: yes
   tags: bootstrap
 
 - name: set locale

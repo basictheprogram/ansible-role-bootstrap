@@ -1,7 +1,7 @@
 ---
-# vars file for roles/bootstrap
+# Debian vars file for roles/bootstrap
 
-Debian_bootstrap_packages:
+bootstrap_packages:
   - "apt-utils"
   - "deborphan"
   - "git-core"

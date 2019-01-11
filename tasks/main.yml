@@ -17,6 +17,10 @@
     msg: "{{ ansible_virtualization_type }}"
   tags: bootstrap
 
+- debug:
+    msg: "{{ bootstrap_packages }}"
+  tags: bootstrap
+  
 - name: gather virtualization type variables
   include_vars: "{{ item }}"
   with_first_found:
@@ -24,17 +28,6 @@
     - main.yml
   tags: bootstrap
 
-- name: set bootstrap packages 
-  set_fact: 
-    bootstrap_packages: "{{ bootstrap_packages|union(lookup('vars', item)) }}"
-  with_items: 
-    - "{{ hostvars[inventory_hostname]|select('match','.*bootstrap_packages$')|list }}"
-  tags: bootstrap
-
-- debug:
-    msg: "{{ bootstrap_packages }}"
-  tags: bootstrap
-  
 - import_tasks: docker.yml
   when: ansible_virtualization_type == "docker"
      

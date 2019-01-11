@@ -1,5 +1,15 @@
 ---
 # Ubuntu Bionic 18.04 vars file for roles/bootstrap
 
-bionic_bootstrap_packages:
+bootstrap_packages:
+  - "apt-utils"
+  - "deborphan"
+  - "git-core"
+  - "iptables"
   - "ifupdown"
+  - "localepurge"
+  - "ntp"
+  - "traceroute"
+  - "python-apt"
+  - "ssh"
+
