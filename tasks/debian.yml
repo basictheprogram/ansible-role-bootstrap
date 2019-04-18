@@ -22,10 +22,12 @@
 
 - name: package update (apt)
   apt:
-    update_cache: "yes"
-    cache_valid_time: "3600"
-    autoremove: "yes"
+    update_cache: yes
+    cache_valid_time: 3600
     force_apt_get: yes
+    autoremove: yes
+    autoclean: yes
+  check_mode: no
   tags: bootstrap
 
 # See var/Debian.yml for bootstrap_packages
