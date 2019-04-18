@@ -52,7 +52,7 @@
       state: link
       force: yes
   tags: bootstrap
-  
+
 - name: own IP in /etc/hosts
   lineinfile:
       dest: "/etc/hosts"
@@ -62,7 +62,7 @@
   when: 
     - ansible_virtualization_type != "docker" 
   tags: bootstrap
-
+  
 - name: other important hosts in /etc/hosts
   lineinfile:
       dest: "/etc/hosts"
