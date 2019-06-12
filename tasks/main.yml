@@ -8,9 +8,18 @@
 - name: gather OS specific variables
   include_vars: "{{ item }}"
   with_first_found:
-    - "{{ ansible_distribution_release }}.yml"
-    - "{{ ansible_distribution }}.yml"
-    - "{{ ansible_os_family }}.yml"
+    - files:
+        - "{{ ansible_distribution_release }}.yml"
+        - "{{ ansible_distribution }}.yml"
+        - "{{ ansible_os_family }}.yml"
+  tags: bootstrap
+
+- name: sanity check on file system permissions
+  file:
+    path: '/'
+    owner: root
+    group: root
+    mode: '0755'
   tags: bootstrap
 
 - debug:
