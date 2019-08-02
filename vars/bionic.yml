@@ -7,7 +7,6 @@ bootstrap_packages:
   - "deborphan"
   - "git"
   - "iptables"
-  - "ifupdown"
   - "localepurge"
   - "ntp"
   - "traceroute"
