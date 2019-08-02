@@ -12,14 +12,6 @@
     msg: "{{ ansible_os_family }}"
   tags: bootstrap
 
-- name: gather os specific variables
-  include_vars: "{{ item }}"
-  with_first_found:
-    - "{{ ansible_distribution_release }}.yml"
-    - "{{ ansible_distribution }}.yml"
-    - "{{ ansible_os_family }}.yml"
-  tags: bootstrap
-
 - name: package update (apt)
   apt:
     update_cache: yes
@@ -54,3 +46,23 @@
   notify: 
       - update tzdata
   tags: bootstrap
+
+# In a rush, check for the /etc/cloud/cloud.cfg before attempting to edit it!
+#
+- name: disable updating hostname in cloud-init
+  lineinfile:
+    dest: /etc/cloud/cloud.cfg
+    regexp: 'update_hostname$'
+    line: '# - update_hostname'
+    backup: no
+  tags: bootstrap
+
+- name: preserve_hostname is true in cloud-init
+  lineinfile:
+    dest: /etc/cloud/cloud.cfg
+    regexp: '^preserve_hostname: false'
+    line: 'preserve_hostname: true'
+    backrefs: "yes"
+    backup: no
+  tags: bootstrap
+
