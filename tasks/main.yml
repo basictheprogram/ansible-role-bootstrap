@@ -37,7 +37,7 @@
     - main.yml
   tags: bootstrap
 
-- import_tasks: docker.yml
+- include_tasks: docker.yml
   when: ansible_virtualization_type == "docker"
      
 - import_tasks: debian.yml
