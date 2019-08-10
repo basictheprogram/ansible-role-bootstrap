@@ -40,10 +40,10 @@
 - include_tasks: docker.yml
   when: ansible_virtualization_type == "docker"
      
-- import_tasks: debian.yml
+- include_tasks: debian.yml
   when: ansible_os_family == 'Debian'
 
-- import_tasks: suse.yml
+- include_tasks: suse.yml
   when: ansible_os_family == 'Suse' or ansible_os_family == 'openSUSE'
 
 # For Docker containers set the hostname with the docker_container module
