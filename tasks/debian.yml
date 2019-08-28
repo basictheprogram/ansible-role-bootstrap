@@ -47,6 +47,12 @@
       - update tzdata
   tags: bootstrap
 
+- name: check for /etc/cloud/cloud.cfg
+  stat: 
+    path: /etc/cloud/cloud.cfg
+  register: cloud_cfg
+  tags: bootstrap
+
 # In a rush, check for the /etc/cloud/cloud.cfg before attempting to edit it!
 #
 - name: disable updating hostname in cloud-init
@@ -55,6 +61,8 @@
     regexp: 'update_hostname$'
     line: '# - update_hostname'
     backup: no
+  when:
+    - cloud_cfg.stat.exists == true
   tags: bootstrap
 
 - name: preserve_hostname is true in cloud-init
@@ -64,5 +72,7 @@
     line: 'preserve_hostname: true'
     backrefs: "yes"
     backup: no
+  when:
+    - cloud_cfg.stat.exists == true
   tags: bootstrap
 
