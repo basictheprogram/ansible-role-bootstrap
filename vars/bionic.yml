@@ -12,4 +12,3 @@ bootstrap_packages:
   - "traceroute"
   - "python-apt"
   - "ssh"
-
