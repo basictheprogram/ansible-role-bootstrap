@@ -118,7 +118,7 @@
   notify:
     - reload sshguard
   tags: bootstrap
-
+  
 - name: tweaks to sysctl.conf
   sysctl:
     name: "{{ item.key }}"
@@ -129,4 +129,5 @@
   loop: "{{ query('dict', sysctl_conf) }}"
   when:
     - sysctl_conf is defined
+    - sysctl_conf != ""
   tags: bootstrap
