@@ -51,6 +51,7 @@
 - name: set python3 as default
   alternatives:
     name: "{{ bootstrap_python_alternatives.name }}"
+    link: "{{ bootstrap_python_alternatives.link }}"
     path: "{{ bootstrap_python_alternatives.path }}"
     priority: "{{ bootstrap_python_alternatives.priority|default(50) }}"
   listen:
