@@ -22,14 +22,18 @@
 
 - name: reload sshd
   service:
-    name: sshd
+    name: "{{ ssh_service_name | default('ssh') }}"
     state: reloaded
+  listen:
+    - "reload sshd"
   tags: bootstrap
 
 - name: restart sshd
   service:
-    name: sshd
+    name: "{{ ssh_service_name | default('ssh') }}"
     state: restarted
+  listen:
+    - "restart sshd"
   tags: bootstrap
   
 - name: delete ssh host keys
@@ -53,7 +57,7 @@
     name: "{{ bootstrap_python_alternatives.name }}"
     link: "{{ bootstrap_python_alternatives.link }}"
     path: "{{ bootstrap_python_alternatives.path }}"
-    priority: "{{ bootstrap_python_alternatives.priority|default(50) }}"
+    priority: "{{ bootstrap_python_alternatives.priority | default(50) }}"
   listen:
     - "python3"
   when: 
