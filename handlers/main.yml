@@ -47,4 +47,14 @@
   when: 
     - ansible_os_family == 'Debian'
   tags: bootstrap
-  
+
+- name: set python3 as default
+  alternatives:
+    name: "{{ bootstrap_python_alternatives.name }}"
+    path: "{{ bootstrap_python_alternatives.path }}"
+    priority: "{{ bootstrap_python_alternatives.priority|default(50) }}"
+  listen:
+    - "python3"
+  when: 
+    - bootstrap_python_alternatives is defined
+  tags: bootstrap
