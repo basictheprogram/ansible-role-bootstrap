@@ -2,4 +2,4 @@
 # defaults file for roles/bootstrap
 
 bootstrap_packages: []
-sysctl_conf: []
+sysctl_conf: {}
