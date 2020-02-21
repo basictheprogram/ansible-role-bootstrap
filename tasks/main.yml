@@ -39,7 +39,7 @@
 
 - include_tasks: docker.yml
   when: ansible_virtualization_type == "docker"
-     
+
 - include_tasks: debian.yml
   when: ansible_os_family == 'Debian'
 

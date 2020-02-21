@@ -10,5 +10,10 @@ bootstrap_packages:
   - "localepurge"
   - "ntp"
   - "traceroute"
-  - "python-apt"
+  - "python3-apt"
   - "ssh"
+
+bootstrap_python_alternatives:
+  name: python
+  path: /usr/bin/python3
+  priority: 1

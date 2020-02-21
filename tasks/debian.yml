@@ -30,6 +30,8 @@
     state: "present"
     install_recommends: no
     force_apt_get: yes
+  notify:
+    - python3
   tags: bootstrap
 
 - name: set locale
