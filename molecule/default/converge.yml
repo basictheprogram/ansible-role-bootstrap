@@ -1,0 +1,9 @@
+---
+- name: Molecule converge for bootstrap
+  hosts: all
+  become: true
+
+  vars:
+
+  roles:
+    - role: real_time_com.bootstrap

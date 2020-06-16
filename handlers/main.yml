@@ -35,7 +35,7 @@
   listen:
     - "restart sshd"
   tags: bootstrap
-  
+
 - name: delete ssh host keys
   file:
     path: "{{ item }}"
@@ -43,12 +43,12 @@
   with_fileglob:
     - /etc/ssh/ssh_host_*
   tags: bootstrap
-  
+
 - name: reconfigure openssh server
   command: /usr/sbin/dpkg-reconfigure --frontend noninteractive openssh-server
   register: r
   failed_when: r.rc != 0
-  when: 
+  when:
     - ansible_os_family == 'Debian'
   tags: bootstrap
 
@@ -60,6 +60,6 @@
     priority: "{{ bootstrap_python_alternatives.priority | default(50) }}"
   listen:
     - "python3"
-  when: 
+  when:
     - bootstrap_python_alternatives is defined
   tags: bootstrap

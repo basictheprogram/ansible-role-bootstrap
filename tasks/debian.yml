@@ -43,14 +43,14 @@
 
 - name: set /etc/timezone
   template:
-      src: "etc/timezone.j2"
-      dest: "/etc/timezone"
-  notify: 
-      - update tzdata
+    src: "etc/timezone.j2"
+    dest: "/etc/timezone"
+  notify:
+    - update tzdata
   tags: bootstrap
 
 - name: check for /etc/cloud/cloud.cfg
-  stat: 
+  stat:
     path: /etc/cloud/cloud.cfg
   register: cloud_cfg
   tags: bootstrap
@@ -60,8 +60,8 @@
 - name: disable updating hostname in cloud-init
   lineinfile:
     dest: /etc/cloud/cloud.cfg
-    regexp: 'update_hostname$'
-    line: '# - update_hostname'
+    regexp: "update_hostname$"
+    line: "# - update_hostname"
     backup: no
   when:
     - cloud_cfg.stat.exists == true
@@ -70,11 +70,10 @@
 - name: preserve_hostname is true in cloud-init
   lineinfile:
     dest: /etc/cloud/cloud.cfg
-    regexp: '^preserve_hostname: false'
-    line: 'preserve_hostname: true'
+    regexp: "^preserve_hostname: false"
+    line: "preserve_hostname: true"
     backrefs: "yes"
     backup: no
   when:
     - cloud_cfg.stat.exists == true
   tags: bootstrap
-
