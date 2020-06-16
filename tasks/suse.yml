@@ -4,7 +4,7 @@
 - name: bootstrap packages (zypper)
   zypper:
     name: "{{ bootstrap_packages }}"
-    state: "latest"
+    state: "present"
   tags: bootstrap
 
 - name: set locale

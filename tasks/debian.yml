@@ -64,7 +64,7 @@
     line: "# - update_hostname"
     backup: no
   when:
-    - cloud_cfg.stat.exists == true
+    - cloud_cfg.stat.exists
   tags: bootstrap
 
 - name: preserve_hostname is true in cloud-init
@@ -75,5 +75,5 @@
     backrefs: "yes"
     backup: no
   when:
-    - cloud_cfg.stat.exists == true
+    - cloud_cfg.stat.exists
   tags: bootstrap

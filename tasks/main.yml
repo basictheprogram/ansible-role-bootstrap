@@ -134,5 +134,5 @@
   loop: "{{ query('dict', sysctl_conf) }}"
   when:
     - sysctl_conf is defined
-    - sysctl_conf != ""
+    - sysctl_conf | length > 0 # https://github.com/ansible/ansible-lint/issues/457
   tags: bootstrap
