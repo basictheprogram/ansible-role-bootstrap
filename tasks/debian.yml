@@ -34,6 +34,12 @@
     - python3
   tags: bootstrap
 
+- name: ensure a locale exists
+  locale_gen:
+    name: "{{ bootstrap_locale | default('en_US.UTF-8') }}"
+    state: present
+  tags: bootstrap
+
 - name: set locale
   command: "/usr/sbin/update-locale LANG={{ bootstrap_locale | default('en_US.UTF-8') }}"
   register: result
@@ -76,4 +82,14 @@
     backup: no
   when:
     - cloud_cfg.stat.exists
+  tags: bootstrap
+
+- name: set python3 as default
+  alternatives:
+    name: "{{ bootstrap_python_alternatives.name }}"
+    link: "{{ bootstrap_python_alternatives.link }}"
+    path: "{{ bootstrap_python_alternatives.path }}"
+    priority: "{{ bootstrap_python_alternatives.priority | default(50) }}"
+  when:
+    - bootstrap_python_alternatives is defined
   tags: bootstrap

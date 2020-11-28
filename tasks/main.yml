@@ -41,14 +41,17 @@
     - main.yml
   tags: bootstrap
 
-- include_tasks: docker.yml
-  when: ansible_virtualization_type == "docker"
+- debug:
+    msg: "XXXX {{ ansible_os_family }}"
+  tags: bootstrap
 
 - include_tasks: debian.yml
   when: ansible_os_family == 'Debian'
+  tags: bootstrap
 
 - include_tasks: suse.yml
   when: ansible_os_family == 'Suse' or ansible_os_family == 'openSUSE'
+  tags: bootstrap
 
 # For Docker containers set the hostname with the docker_container module
 #
@@ -87,41 +90,6 @@
     - item.hostname is defined
   with_items:
     - "{{  bootstrap_etc_hosts }}"
-  tags: bootstrap
-
-- name: disable ssh password authentication
-  lineinfile:
-    dest: /etc/ssh/sshd_config
-    regexp: '^#PasswordAuthentication(\s)*yes$'
-    line: "PasswordAuthentication no"
-    backrefs: yes
-    validate: "sshd -T -f %s"
-  when:
-    - ansible_lsb.major_release|int >= 16
-    - ansible_virtualization_type != "docker"
-  notify:
-    - reload sshd
-  tags: bootstrap
-
-- name: check if sshguard installed
-  stat:
-    path: /etc/sshguard/whitelist
-  register: st
-  tags: bootstrap
-
-- name: sshguard whitelist entries
-  lineinfile:
-    dest: /etc/sshguard/whitelist
-    regexp: ".*{{ item.ip }}.*$"
-    line: "{{ item.ip }}        # {{ item.comment }}"
-    state: present
-  when:
-    - st.stat is defined
-    - st.stat.exists
-  with_items:
-    - "{{  bootstrap_sshguard_whitelist|default(omit) }}"
-  notify:
-    - reload sshguard
   tags: bootstrap
 
 - name: tweaks to sysctl.conf
