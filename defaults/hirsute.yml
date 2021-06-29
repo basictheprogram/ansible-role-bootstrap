@@ -1,0 +1,20 @@
+---
+# Ubuntu Bionic 18.04 vars file for roles/bootstrap
+
+bootstrap_packages:
+  - "apt-transport-https"
+  - "apt-utils"
+  - "deborphan"
+  - "git"
+  - "iptables"
+  - "localepurge"
+  - "ntp"
+  - "traceroute"
+  - "python3-apt"
+  - "ssh"
+
+bootstrap_python_alternatives:
+  name: python
+  link: /usr/bin/python
+  path: /usr/bin/python3
+  priority: 1
