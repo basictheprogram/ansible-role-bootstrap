@@ -93,3 +93,24 @@
   when:
     - bootstrap_python_alternatives is defined
   tags: bootstrap
+
+# Debian release 10 and newer have /etc/sudoer.d/
+#
+- name: log sudo commands
+  copy:
+    content: |
+      Defaults        logfile="/var/log/sudo.log"
+
+    dest: "/etc/sudoers.d/logfile"
+    mode: "0440"
+  when:
+    - ansible_distribution != 'Ubuntu'
+    - ansible_lsb.major_release|int >= 10
+  tags: bootstrap
+
+# Configuration specific to Ubuntu (but not Debian)
+#
+- name: check if ansible_distribution is Ubuntu
+  include_tasks: ubuntu.yml
+  when: ansible_distribution == 'Ubuntu'
+  tags: bootstrap
