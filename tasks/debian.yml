@@ -1,14 +1,16 @@
 ---
-# tasks file for roles/bootstrap
-- debug:
+- name: ansible_distribution_release
+  debug:
     msg: "{{ ansible_distribution_release }}"
   tags: bootstrap
 
-- debug:
+- name: ansible_distribution
+  debug:
     msg: "{{ ansible_distribution }}"
   tags: bootstrap
 
-- debug:
+- name: ansible_os_family
+  debug:
     msg: "{{ ansible_os_family }}"
   tags: bootstrap
 
@@ -51,6 +53,7 @@
   template:
     src: "etc/timezone.j2"
     dest: "/etc/timezone"
+    mode: '0644'
   notify:
     - update tzdata
   tags: bootstrap

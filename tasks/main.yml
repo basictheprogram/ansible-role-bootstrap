@@ -1,7 +1,8 @@
 ---
 # tasks file for roles/bootstrap
 
-- debug:
+- name: release, distribution, family
+  debug:
     msg: "{{ ansible_distribution_release }} {{ ansible_distribution }} {{ ansible_os_family }}"
   tags: bootstrap
 
@@ -26,11 +27,13 @@
     mode: "0755"
   tags: bootstrap
 
-- debug:
+- name: ansible_virtualization_type
+  debug:
     msg: "{{ ansible_virtualization_type }}"
   tags: bootstrap
 
-- debug:
+- name: bootstrap_packages
+  debug:
     msg: "{{ bootstrap_packages }}"
   tags: bootstrap
 
@@ -41,15 +44,18 @@
     - main.yml
   tags: bootstrap
 
-- debug:
+- name: ansible_os_family
+  debug:
     msg: "XXXX {{ ansible_os_family }}"
   tags: bootstrap
 
-- include_tasks: debian.yml
+- name: include_tasks debian.yml
+  include_tasks: debian.yml
   when: ansible_os_family == 'Debian'
   tags: bootstrap
 
-- include_tasks: suse.yml
+- name: include_tasks suse.yml
+  include_tasks: suse.yml
   when: ansible_os_family == 'Suse' or ansible_os_family == 'openSUSE'
   tags: bootstrap
 

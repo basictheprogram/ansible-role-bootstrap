@@ -1,9 +1,15 @@
 ---
-- name: Molecule converge for bootstrap
+- name: Molecule converge
   hosts: all
   become: true
 
   vars:
+
+  environment:
+    TZ: "America/Chicago"   # Keep tzdata pacakge happy
+    DEBIAN_FRONTEND: "noninteractive"
+
+  pre_tasks:
 
   roles:
     - role: real_time_com.bootstrap
