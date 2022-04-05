@@ -1,37 +1,9 @@
 ---
 # tasks file for roles/docker
-#
-# Probably debian based docker images
-
-#- name: include group_vars
-#  include_vars:
-#    dir: "/local-group-vars"
-#  tags: bootstrap
-
-- name: do not install suggested package
-  copy:
-    src: 00docker-defaults
-    dest: /etc/apt/apt.conf.d/00docker-defaults
-    owner: root
-    group: root
-    mode: 0644
-  tags: bootstrap
-
-# Latest versions of Ubuntu image doesn't contain the tzdata package by default:
-# docker-library/official-images#2852 (comment)
-# https://github.com/moby/moby/issues/12084
-#
-- name: docker packages install (apt)
-  apt:
-    name: "{{ bootstrap_packages }}"
-    state: present
-    install_recommends: no
-    update_cache: "yes"
-  tags: bootstrap
 
 - name: locale-gen
-  command: /usr/sbin/locale-gen {{ bootstrap_locale | default('en_US.UTF-8') }}
+  ansible.builtin.command: /usr/sbin/locale-gen {{ bootstrap_locale | default('en_US.UTF-8') }}
   register: result
   failed_when: result.rc != 0
-  changed_when: False
+  changed_when: false
   tags: bootstrap

@@ -2,26 +2,26 @@
 # handlers file for roles/bootstrap
 
 - name: update tzdata
-  command: "/usr/sbin/dpkg-reconfigure --frontend noninteractive tzdata"
+  ansible.builtin.command: "/usr/sbin/dpkg-reconfigure --frontend noninteractive tzdata"
   register: result
   failed_when: result.rc != 0
-  changed_when: False
+  changed_when: false
   tags: bootstrap
 
 - name: restart sshguard
-  service:
+  ansible.builtin.service:
     name: sshguard
     state: restarted
   tags: bootstrap
 
 - name: reload sshguard
-  service:
+  ansible.builtin.service:
     name: sshguard
     state: reloaded
   tags: bootstrap
 
 - name: reload sshd
-  service:
+  ansible.builtin.service:
     name: "{{ ssh_service_name | default('ssh') }}"
     state: reloaded
   listen:
@@ -29,7 +29,7 @@
   tags: bootstrap
 
 - name: restart sshd
-  service:
+  ansible.builtin.service:
     name: "{{ ssh_service_name | default('ssh') }}"
     state: restarted
   listen:
@@ -37,15 +37,17 @@
   tags: bootstrap
 
 - name: delete ssh host keys
-  file:
-    path: "{{ item }}"
+  ansible.builtin.file:
+    path: "{{ bootstrap_item }}"
     state: absent
   with_fileglob:
     - /etc/ssh/ssh_host_*
+  loop_control:
+    loop_var: bootstrap_item
   tags: bootstrap
 
 - name: reconfigure openssh server
-  command: /usr/sbin/dpkg-reconfigure --frontend noninteractive openssh-server
+  ansible.builtin.command: /usr/sbin/dpkg-reconfigure --frontend noninteractive openssh-server
   register: r
   failed_when: r.rc != 0
   when:

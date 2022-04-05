@@ -2,12 +2,12 @@
 # tasks file for roles/bootstrap
 
 - name: release, distribution, family
-  debug:
+  ansible.builtin.debug:
     msg: "{{ ansible_distribution_release }} {{ ansible_distribution }} {{ ansible_os_family }}"
   tags: bootstrap
 
 - name: gather OS specific variables
-  include_vars: "{{ lookup('first_found', params) }}"
+  ansible.builtin.include_vars: "{{ lookup('first_found', params) }}"
   vars:
     params:
       files:
@@ -20,7 +20,7 @@
   tags: bootstrap
 
 - name: sanity check on file system permissions
-  file:
+  ansible.builtin.file:
     path: "/"
     owner: root
     group: root
@@ -28,24 +28,28 @@
   tags: bootstrap
 
 - name: ansible_virtualization_type
-  debug:
+  ansible.builtin.debug:
     msg: "{{ ansible_virtualization_type }}"
   tags: bootstrap
 
 - name: bootstrap_packages
-  debug:
+  ansible.builtin.debug:
     msg: "{{ bootstrap_packages }}"
   tags: bootstrap
 
 - name: gather virtualization type variables
-  include_vars: "{{ item }}"
-  with_first_found:
-    - "{{ ansible_virtualization_type }}.yml"
-    - main.yml
+  ansible.builtin.include_vars: "{{ lookup('first_found', params) }}"
+  vars:
+    params:
+      files:
+        - "{{ ansible_virtualization_type }}.yml"
+        - main.yml
+      paths:
+        - "defaults"
   tags: bootstrap
 
 - name: ansible_os_family
-  debug:
+  ansible.builtin.debug:
     msg: "XXXX {{ ansible_os_family }}"
   tags: bootstrap
 
@@ -53,6 +57,7 @@
   include_tasks: debian.yml
   when: ansible_os_family == 'Debian'
   tags: bootstrap
+
 
 - name: include_tasks suse.yml
   include_tasks: suse.yml
@@ -62,21 +67,21 @@
 # For Docker containers set the hostname with the docker_container module
 #
 - name: set hostname
-  hostname:
+  ansible.builtin.hostname:
     name: "{{ bootstrap_hostname }}"
   when: ansible_virtualization_type != "docker"
   tags: bootstrap
 
 - name: set /etc/localtime
-  file:
+  ansible.builtin.file:
     src: "/usr/share/zoneinfo/{{  bootstrap_timezone }}"
     dest: "/etc/localtime"
     state: link
-    force: yes
+    force: true
   tags: bootstrap
 
 - name: own IP in /etc/hosts
-  lineinfile:
+  ansible.builtin.lineinfile:
     dest: "/etc/hosts"
     regexp: ".*{{ bootstrap_hostname }}$"
     line: "{{ ansible_default_ipv4.address }}           {{ bootstrap_fqdn }} {{ bootstrap_hostname }}"
@@ -86,27 +91,31 @@
   tags: bootstrap
 
 - name: other important hosts in /etc/hosts
-  lineinfile:
+  ansible.builtin.lineinfile:
     dest: "/etc/hosts"
-    regexp: ".*{{ item.hostname }}$"
-    line: "{{ item.address }}          {{ item.hostname }}"
+    regexp: ".*{{ bootstrap_item.hostname }}$"
+    line: "{{ bootstrap_item.address }}          {{ bootstrap_item.hostname }}"
     state: "present"
   when:
     - bootstrap_etc_hosts is defined
-    - item.hostname is defined
-  with_items:
+    - bootstrap_item.hostname is defined
+  loop:
     - "{{  bootstrap_etc_hosts }}"
+  loop_control:
+    loop_var: bootstrap_item
   tags: bootstrap
 
 - name: tweaks to sysctl.conf
-  sysctl:
-    name: "{{ item.key }}"
-    value: "{{ item.value }}"
-    sysctl_set: yes
+  ansible.posix.sysctl:
+    name: "{{ bootstrap_item.key }}"
+    value: "{{ bootstrap_item.value }}"
+    sysctl_set: true
     state: present
-    reload: yes
+    reload: true
   loop: "{{ query('dict', sysctl_conf) }}"
+  loop_control:
+    loop_var: bootstrap_item
   when:
     - sysctl_conf is defined
-    - sysctl_conf | length > 0 # https://github.com/ansible/ansible-lint/issues/457
+    - sysctl_conf | length > 0    # https://github.com/ansible/ansible-lint/issues/457
   tags: bootstrap

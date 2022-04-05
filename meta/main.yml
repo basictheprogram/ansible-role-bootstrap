@@ -11,9 +11,9 @@ galaxy_info:
   platforms:
     - name: Ubuntu
       versions:
+        - xenial
         - bionic
         - focal
-        - xenial
   galaxy_tags:
     - linux
     - ubuntu
