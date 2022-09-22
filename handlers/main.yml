@@ -1,42 +1,42 @@
 ---
 # handlers file for roles/bootstrap
 
-- name: update tzdata
+- name: Update tzdata
   ansible.builtin.command: "/usr/sbin/dpkg-reconfigure --frontend noninteractive tzdata"
   register: result
   failed_when: result.rc != 0
   changed_when: false
   tags: bootstrap
 
-- name: restart sshguard
+- name: Restart sshguard
   ansible.builtin.service:
     name: sshguard
     state: restarted
   tags: bootstrap
 
-- name: reload sshguard
+- name: Reload sshguard
   ansible.builtin.service:
     name: sshguard
     state: reloaded
   tags: bootstrap
 
-- name: reload sshd
+- name: Reload sshd
   ansible.builtin.service:
     name: "{{ ssh_service_name | default('ssh') }}"
     state: reloaded
   listen:
-    - "reload sshd"
+    - "Reload sshd"
   tags: bootstrap
 
-- name: restart sshd
+- name: Restart sshd
   ansible.builtin.service:
     name: "{{ ssh_service_name | default('ssh') }}"
     state: restarted
   listen:
-    - "restart sshd"
+    - "Restart sshd"
   tags: bootstrap
 
-- name: delete ssh host keys
+- name: Delete ssh host keys
   ansible.builtin.file:
     path: "{{ bootstrap_item }}"
     state: absent
@@ -46,7 +46,7 @@
     loop_var: bootstrap_item
   tags: bootstrap
 
-- name: reconfigure openssh server
+- name: Reconfigure openssh server
   ansible.builtin.command: /usr/sbin/dpkg-reconfigure --frontend noninteractive openssh-server
   register: r
   failed_when: r.rc != 0
@@ -54,7 +54,7 @@
     - ansible_os_family == 'Debian'
   tags: bootstrap
 
-- name: set python3 as default
+- name: Set python3 as default
   alternatives:
     name: "{{ bootstrap_python_alternatives.name }}"
     link: "{{ bootstrap_python_alternatives.link }}"

@@ -14,7 +14,7 @@ bootstrap_packages:
   - "ssh"
 
 bootstrap_python_alternatives:
-  name: python
+  name: Python
   link: /usr/bin/python
   path: /usr/bin/python3
   priority: 1

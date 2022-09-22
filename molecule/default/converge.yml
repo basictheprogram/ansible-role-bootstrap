@@ -4,8 +4,8 @@
   become: true
 
   vars:
-    bootstrap_hostname: bootstrap
-    bootstrap_domainname: molecule
+    bootstrap_hostname: Bootstrap
+    bootstrap_domainname: Molecule
     bootstrap_fqdn: "{{ bootstrap_hostname }}.{{ bootstrap_domainname }}"
     bootstrap_locale: "en_US.UTF-8"
     bootstrap_timezone: "America/Chicago"
@@ -17,4 +17,4 @@
   pre_tasks:
 
   roles:
-    - role: real_time_com.bootstrap
+    - role: bootstrap

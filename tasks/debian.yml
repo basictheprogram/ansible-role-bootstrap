@@ -1,20 +1,20 @@
 ---
-- name: ansible_distribution_release
+- name: Ansible_distribution_release
   ansible.builtin.debug:
     msg: "{{ ansible_distribution_release }}"
   tags: bootstrap
 
-- name: ansible_distribution
+- name: Ansible_distribution
   ansible.builtin.debug:
     msg: "{{ ansible_distribution }}"
   tags: bootstrap
 
-- name: ansible_os_family
+- name: Ansible_os_family
   ansible.builtin.debug:
     msg: "{{ ansible_os_family }}"
   tags: bootstrap
 
-- name: package update (apt)
+- name: Package update (apt)
   ansible.builtin.apt:
     update_cache: true
     cache_valid_time: 3600
@@ -26,7 +26,7 @@
 
 # See var/Debian.yml for bootstrap_packages
 #
-- name: bootstrap packages (apt)
+- name: Bootstrap packages (apt)
   ansible.builtin.apt:
     name: "{{ bootstrap_packages }}"
     state: "present"
@@ -36,29 +36,29 @@
     - python3
   tags: bootstrap
 
-- name: ensure a locale exists
+- name: Ensure a locale exists
   ansible.builtin.locale_gen:
     name: "{{ bootstrap_locale | default('en_US.UTF-8') }}"
     state: present
   tags: bootstrap
 
-- name: set locale
+- name: Set locale
   ansible.builtin.command: "/usr/sbin/update-locale LANG={{ bootstrap_locale | default('en_US.UTF-8') }}"
   register: result
   failed_when: result.rc != 0
   changed_when: false
   tags: bootstrap
 
-- name: set /etc/timezone
+- name: Set /etc/timezone
   ansible.builtin.template:
     src: "etc/timezone.j2"
     dest: "/etc/timezone"
     mode: '0644'
   notify:
-    - update tzdata
+    - Update tzdata
   tags: bootstrap
 
-- name: check for /etc/cloud/cloud.cfg
+- name: Check for /etc/cloud/cloud.cfg
   ansible.builtin.stat:
     path: /etc/cloud/cloud.cfg
   register: cloud_cfg
@@ -66,7 +66,7 @@
 
 # In a rush, check for the /etc/cloud/cloud.cfg before attempting to edit it!
 #
-- name: disable updating hostname in cloud-init
+- name: Disable updating hostname in cloud-init
   ansible.builtin.lineinfile:
     dest: /etc/cloud/cloud.cfg
     regexp: "update_hostname$"
@@ -76,18 +76,18 @@
     - cloud_cfg.stat.exists
   tags: bootstrap
 
-- name: preserve_hostname is true in cloud-init
+- name: Preserve_hostname is true in cloud-init
   ansible.builtin.lineinfile:
     dest: /etc/cloud/cloud.cfg
-    regexp: "^preserve_hostname: false"
-    line: "preserve_hostname: true"
+    regexp: "^preserve_hostname: False"
+    line: "preserve_hostname: True"
     backrefs: true
     backup: false
   when:
     - cloud_cfg.stat.exists
   tags: bootstrap
 
-- name: set python3 as default
+- name: Set python3 as default
   ansible.builtin.alternatives:
     name: "{{ bootstrap_python_alternatives.name }}"
     link: "{{ bootstrap_python_alternatives.link }}"
@@ -99,7 +99,7 @@
 
 # Debian release 10 and newer have /etc/sudoer.d/
 #
-- name: log sudo commands
+- name: Log sudo commands
   ansible.builtin.copy:
     content: |
       Defaults        logfile="/var/log/sudo.log"
@@ -113,7 +113,7 @@
 
 # Configuration specific to Ubuntu (but not Debian)
 #
-- name: check if ansible_distribution is Ubuntu
+- name: Check if ansible_distribution is Ubuntu
   include_tasks: ubuntu.yml
   when: ansible_distribution == 'Ubuntu'
   tags: bootstrap

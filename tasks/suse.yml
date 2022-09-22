@@ -1,13 +1,13 @@
 ---
 # tasks file for roles/bootstrap
 
-- name: bootstrap packages (zypper)
+- name: Bootstrap packages (zypper)
   zypper:
     name: "{{ bootstrap_packages }}"
     state: "present"
   tags: bootstrap
 
-- name: set locale
+- name: Set locale
   ansible.builtin.template:
     src: "etc/default/locale.j2"
     dest: "/etc/default/locale"

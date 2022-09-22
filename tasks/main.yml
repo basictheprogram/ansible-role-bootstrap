@@ -1,12 +1,12 @@
 ---
 # tasks file for roles/bootstrap
 
-- name: release, distribution, family
+- name: Release, distribution, family
   ansible.builtin.debug:
     msg: "{{ ansible_distribution_release }} {{ ansible_distribution }} {{ ansible_os_family }}"
   tags: bootstrap
 
-- name: gather OS specific variables
+- name: Gather OS specific variables
   ansible.builtin.include_vars: "{{ lookup('first_found', params) }}"
   vars:
     params:
@@ -19,7 +19,7 @@
         - "defaults"
   tags: bootstrap
 
-- name: sanity check on file system permissions
+- name: Sanity check on file system permissions
   ansible.builtin.file:
     path: "/"
     owner: root
@@ -27,17 +27,17 @@
     mode: "0755"
   tags: bootstrap
 
-- name: ansible_virtualization_type
+- name: Ansible_virtualization_type
   ansible.builtin.debug:
     msg: "{{ ansible_virtualization_type }}"
   tags: bootstrap
 
-- name: bootstrap_packages
+- name: Bootstrap_packages
   ansible.builtin.debug:
     msg: "{{ bootstrap_packages }}"
   tags: bootstrap
 
-- name: gather virtualization type variables
+- name: Gather virtualization type variables
   ansible.builtin.include_vars: "{{ lookup('first_found', params) }}"
   vars:
     params:
@@ -48,39 +48,39 @@
         - "defaults"
   tags: bootstrap
 
-- name: ansible_os_family
+- name: Ansible_os_family
   ansible.builtin.debug:
     msg: "XXXX {{ ansible_os_family }}"
   tags: bootstrap
 
-- name: include_tasks debian.yml
+- name: Include_tasks debian.yml
   include_tasks: debian.yml
   when: ansible_os_family == 'Debian'
   tags: bootstrap
 
 
-- name: include_tasks suse.yml
+- name: Include_tasks suse.yml
   include_tasks: suse.yml
   when: ansible_os_family == 'Suse' or ansible_os_family == 'openSUSE'
   tags: bootstrap
 
 # For Docker containers set the hostname with the docker_container module
 #
-- name: set hostname
+- name: Set hostname
   ansible.builtin.hostname:
     name: "{{ bootstrap_hostname }}"
   when: ansible_virtualization_type != "docker"
   tags: bootstrap
 
-- name: set /etc/localtime
+- name: Set /etc/localtime
   ansible.builtin.file:
-    src: "/usr/share/zoneinfo/{{  bootstrap_timezone }}"
+    src: "/usr/share/zoneinfo/{{ bootstrap_timezone }}"
     dest: "/etc/localtime"
     state: link
     force: true
   tags: bootstrap
 
-- name: own IP in /etc/hosts
+- name: Own IP in /etc/hosts
   ansible.builtin.lineinfile:
     dest: "/etc/hosts"
     regexp: ".*{{ bootstrap_hostname }}$"
@@ -90,7 +90,7 @@
     - ansible_virtualization_type != "docker"
   tags: bootstrap
 
-- name: other important hosts in /etc/hosts
+- name: Other important hosts in /etc/hosts
   ansible.builtin.lineinfile:
     dest: "/etc/hosts"
     regexp: ".*{{ bootstrap_item.hostname }}$"
@@ -100,12 +100,12 @@
     - bootstrap_etc_hosts is defined
     - bootstrap_item.hostname is defined
   loop:
-    - "{{  bootstrap_etc_hosts }}"
+    - "{{ bootstrap_etc_hosts }}"
   loop_control:
     loop_var: bootstrap_item
   tags: bootstrap
 
-- name: tweaks to sysctl.conf
+- name: Tweaks to sysctl.conf
   ansible.posix.sysctl:
     name: "{{ bootstrap_item.key }}"
     value: "{{ bootstrap_item.value }}"
