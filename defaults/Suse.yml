@@ -1,6 +1,4 @@
 ---
-# vars file for roles/bootstrap
-
 bootstrap_packages:
   - git-core
   - iptables

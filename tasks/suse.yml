@@ -1,8 +1,6 @@
 ---
-# tasks file for roles/bootstrap
-
 - name: Bootstrap packages (zypper)
-  zypper:
+  community.general.zypper:
     name: "{{ bootstrap_packages }}"
     state: "present"
   tags: bootstrap

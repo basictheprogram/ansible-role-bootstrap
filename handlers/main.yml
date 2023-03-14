@@ -55,13 +55,13 @@
   tags: bootstrap
 
 - name: Set python3 as default
-  alternatives:
+  community.general.system.alternatives:
     name: "{{ bootstrap_python_alternatives.name }}"
     link: "{{ bootstrap_python_alternatives.link }}"
     path: "{{ bootstrap_python_alternatives.path }}"
     priority: "{{ bootstrap_python_alternatives.priority | default(50) }}"
   listen:
-    - "python3"
+    - "Python3"
   when:
     - bootstrap_python_alternatives is defined
   tags: bootstrap

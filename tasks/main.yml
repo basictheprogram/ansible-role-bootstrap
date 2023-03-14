@@ -48,28 +48,44 @@
         - "defaults"
   tags: bootstrap
 
+- name: Ansible_distribution_release
+  ansible.builtin.debug:
+    msg: "{{ ansible_distribution_release }}"
+  tags: bootstrap
+
+- name: Ansible_distribution
+  ansible.builtin.debug:
+    msg: "{{ ansible_distribution }}"
+  tags: bootstrap
+
 - name: Ansible_os_family
   ansible.builtin.debug:
-    msg: "XXXX {{ ansible_os_family }}"
+    msg: "{{ ansible_os_family }}"
+  tags: bootstrap
+
+- name: Ansible_os_family
+  ansible.builtin.debug:
+    msg: "ansible_os_family: {{ ansible_os_family }}"
+  tags: bootstrap
+
+- name: Debug hostname + domainname
+  ansible.builtin.debug:
+    msg: "host:{{ bootstrap_hostname }} domain:{{ bootstrap_domainname }}"
   tags: bootstrap
 
 - name: Include_tasks debian.yml
-  include_tasks: debian.yml
+  ansible.builtin.include_tasks: debian.yml
   when: ansible_os_family == 'Debian'
   tags: bootstrap
 
-
-- name: Include_tasks suse.yml
-  include_tasks: suse.yml
-  when: ansible_os_family == 'Suse' or ansible_os_family == 'openSUSE'
+- name: Import_tasks redhat.yml
+  ansible.builtin.include_tasks: redhat.yml
+  when: ansible_os_family == 'RedHat'
   tags: bootstrap
 
-# For Docker containers set the hostname with the docker_container module
-#
-- name: Set hostname
-  ansible.builtin.hostname:
-    name: "{{ bootstrap_hostname }}"
-  when: ansible_virtualization_type != "docker"
+- name: Include_tasks suse.yml
+  ansible.builtin.include_tasks: suse.yml
+  when: ansible_os_family == 'Suse' or ansible_os_family == 'openSUSE'
   tags: bootstrap
 
 - name: Set /etc/localtime

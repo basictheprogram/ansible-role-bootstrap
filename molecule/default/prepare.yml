@@ -13,10 +13,6 @@
     TZ: "America/Chicago"    # Keep tzdata pacakge happy
     DEBIAN_FRONTEND: "noninteractive"
 
-  pre_tasks:
-
-  roles:
-
   tasks:
     - name: PREPARE update apt cache
       ansible.builtin.apt:

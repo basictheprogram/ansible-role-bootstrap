@@ -1,6 +1,4 @@
 ---
-# Ubuntu Bionic 18.04 vars file for roles/bootstrap
-
 bootstrap_packages:
   - "apt-transport-https"
   - "apt-utils"

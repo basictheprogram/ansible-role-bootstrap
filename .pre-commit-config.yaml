@@ -33,3 +33,8 @@ repos:
     rev: v8.13.0
     hooks:
       - id: gitleaks
+
+ci:
+  autoupdate_schedule: weekly
+  skip: []
+  submodules: false

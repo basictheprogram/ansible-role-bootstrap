@@ -1,2 +1,10 @@
 ---
-# vars file for roles/bootstrap
+bootstrap_packages:
+  - "redhat-lsb-core"
+  - "git-core"
+  - "iptables"
+  - "localepurge"
+  - "ntp"
+  - "traceroute"
+  - "python-apt"
+  - "ssh"

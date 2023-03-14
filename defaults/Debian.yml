@@ -1,6 +1,4 @@
 ---
-# Debian vars file for roles/bootstrap
-
 bootstrap_packages:
   - "apt-utils"
   - "deborphan"

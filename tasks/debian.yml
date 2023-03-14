@@ -1,17 +1,7 @@
 ---
-- name: Ansible_distribution_release
-  ansible.builtin.debug:
-    msg: "{{ ansible_distribution_release }}"
-  tags: bootstrap
-
-- name: Ansible_distribution
-  ansible.builtin.debug:
-    msg: "{{ ansible_distribution }}"
-  tags: bootstrap
-
-- name: Ansible_os_family
-  ansible.builtin.debug:
-    msg: "{{ ansible_os_family }}"
+- name: Set hostname
+  ansible.builtin.hostname:
+    name: "{{ bootstrap_hostname }}"
   tags: bootstrap
 
 - name: Package update (apt)
@@ -37,7 +27,7 @@
   tags: bootstrap
 
 - name: Ensure a locale exists
-  ansible.builtin.locale_gen:
+  community.general.system.locale_gen:
     name: "{{ bootstrap_locale | default('en_US.UTF-8') }}"
     state: present
   tags: bootstrap
@@ -79,8 +69,8 @@
 - name: Preserve_hostname is true in cloud-init
   ansible.builtin.lineinfile:
     dest: /etc/cloud/cloud.cfg
-    regexp: "^preserve_hostname: False"
-    line: "preserve_hostname: True"
+    regexp: "^preserve_hostname:"
+    line: "preserve_hostname: true"
     backrefs: true
     backup: false
   when:
@@ -88,7 +78,7 @@
   tags: bootstrap
 
 - name: Set python3 as default
-  ansible.builtin.alternatives:
+  community.general.system.alternatives:
     name: "{{ bootstrap_python_alternatives.name }}"
     link: "{{ bootstrap_python_alternatives.link }}"
     path: "{{ bootstrap_python_alternatives.path }}"
@@ -114,6 +104,6 @@
 # Configuration specific to Ubuntu (but not Debian)
 #
 - name: Check if ansible_distribution is Ubuntu
-  include_tasks: ubuntu.yml
+  ansible.builtin.include_tasks: ubuntu.yml
   when: ansible_distribution == 'Ubuntu'
   tags: bootstrap

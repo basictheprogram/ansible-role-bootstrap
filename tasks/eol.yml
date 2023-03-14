@@ -1,0 +1,14 @@
+---
+- name: Operating system end of life
+  ansible.builtin.debug:
+    msg:
+      - "WARNING!"
+      - "{{ ansible_distribution }}-{{ ansible_lsb.release }} unsupported"
+  tags: bootstrap
+
+- name: Python version not supported
+  ansible.builtin.debug:
+    msg:
+      - "WARNING!"
+      - "Python {{ ansible_python_version }} unsupport"
+  tags: bootstrap

@@ -1,6 +1,4 @@
 ---
-# Ubuntu Bionic 18.04 vars file for roles/bootstrap
-
 bootstrap_packages:
   - "apt-transport-https"
   - "apt-utils"
@@ -14,7 +12,7 @@ bootstrap_packages:
   - "ssh"
 
 bootstrap_python_alternatives:
-  name: Python
+  name: python
   link: /usr/bin/python
   path: /usr/bin/python3
   priority: 1

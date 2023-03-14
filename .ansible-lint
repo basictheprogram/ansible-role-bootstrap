@@ -42,6 +42,7 @@ skip_list:
   - skip_this_tag
   - git-latest
   - var-naming
+  - '403'
 
 # Any rule that has the 'opt-in' tag will not be loaded unless its 'id' is
 # mentioned in the enable_list:
