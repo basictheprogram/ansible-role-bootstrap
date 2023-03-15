@@ -11,12 +11,25 @@
     ansible_distribution_release: "{{ ansible_distribution }}{{ ansible_distribution_major_version }}"
   tags: bootstrap
 
-# End of Life November 30th, 2020
-- name: Set hostname (RedHat <= 6)
+# End of Life November 30th, 2020 set fact_end_of_life: true
+- name: End of life check (RedHat <= 6)
   ansible.builtin.include_tasks: eol.yml
   when:
     - ansible_lsb.id == "CentOS"
     - ansible_lsb.major_release|int == 6
+  tags: bootstrap
+
+# ansible.builtin.hostname module does not work with python 2.6
+# of CentOS 6.x
+- name: Set hostname (RedHat <= 6)
+  ansible.builtin.lineinfile:
+    dest: "//etc/sysconfig/network"
+    regexp: "^HOSTNAME="
+    line: "HOSTNAME={{ bootstrap_hostname }}.{{ bootstrap_domainname }}"
+    state: "present"
+  when:
+    - fact_end_of_life
+    - ansible_lsb.id == "CentOS"
   tags: bootstrap
 
 - name: Set hostname (RedHat > 6)

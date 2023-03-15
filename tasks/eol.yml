@@ -1,4 +1,9 @@
 ---
+- name: Set end of life fact
+  ansible.builtin.set_fact:
+    fact_end_of_life: true
+  tags: bootstrap
+
 - name: Operating system end of life
   ansible.builtin.debug:
     msg:

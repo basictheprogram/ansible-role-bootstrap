@@ -73,12 +73,12 @@
     msg: "host:{{ bootstrap_hostname }} domain:{{ bootstrap_domainname }}"
   tags: bootstrap
 
-- name: Include_tasks debian.yml
+- name: Include tasks debian.yml
   ansible.builtin.include_tasks: debian.yml
   when: ansible_os_family == 'Debian'
   tags: bootstrap
 
-- name: Import_tasks redhat.yml
+- name: Include tasks redhat.yml
   ansible.builtin.include_tasks: redhat.yml
   when: ansible_os_family == 'RedHat'
   tags: bootstrap
@@ -119,19 +119,4 @@
     - "{{ bootstrap_etc_hosts }}"
   loop_control:
     loop_var: bootstrap_item
-  tags: bootstrap
-
-- name: Tweaks to sysctl.conf
-  ansible.posix.sysctl:
-    name: "{{ bootstrap_item.key }}"
-    value: "{{ bootstrap_item.value }}"
-    sysctl_set: true
-    state: present
-    reload: true
-  loop: "{{ query('dict', sysctl_conf) }}"
-  loop_control:
-    loop_var: bootstrap_item
-  when:
-    - sysctl_conf is defined
-    - sysctl_conf | length > 0    # https://github.com/ansible/ansible-lint/issues/457
   tags: bootstrap

@@ -107,3 +107,18 @@
   ansible.builtin.include_tasks: ubuntu.yml
   when: ansible_distribution == 'Ubuntu'
   tags: bootstrap
+
+- name: Tweaks to sysctl.conf
+  ansible.posix.sysctl:
+    name: "{{ bootstrap_item.key }}"
+    value: "{{ bootstrap_item.value }}"
+    sysctl_set: true
+    state: present
+    reload: true
+  loop: "{{ query('dict', sysctl_conf) }}"
+  loop_control:
+    loop_var: bootstrap_item
+  when:
+    - sysctl_conf is defined
+    - sysctl_conf | length > 0    # https://github.com/ansible/ansible-lint/issues/457
+  tags: bootstrap

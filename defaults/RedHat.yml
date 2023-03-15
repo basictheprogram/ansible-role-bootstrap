@@ -8,3 +8,4 @@ bootstrap_packages:
   - "traceroute"
   - "python-apt"
   - "ssh"
+end_of_life: false
