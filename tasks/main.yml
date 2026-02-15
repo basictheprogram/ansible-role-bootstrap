@@ -1,22 +1,45 @@
 ---
-# tasks file for roles/bootstrap
-
-- name: Release, distribution, family
-  ansible.builtin.debug:
-    msg: "{{ ansible_distribution_release }} {{ ansible_distribution }} {{ ansible_os_family }}"
-  tags: bootstrap
-
+# Gather OS-specific and virtualization-specific variables
+#
 - name: Gather OS specific variables
   ansible.builtin.include_vars: "{{ lookup('first_found', params) }}"
   vars:
     params:
       files:
-        - "{{ ansible_distribution_release }}.yml"
-        - "{{ ansible_distribution }}.yml"
-        - "{{ ansible_os_family }}.yml"
+        - "{{ ansible_facts['distribution_release'] }}.yml"
+        - "{{ ansible_facts['distribution'] }}.yml"
+        - "{{ ansible_facts['os_family'] }}.yml"
         - "main.yml"
       paths:
         - "defaults"
+  tags: bootstrap
+
+- name: Gather virtualization type variables
+  ansible.builtin.include_vars: "{{ lookup('first_found', params) }}"
+  vars:
+    params:
+      files:
+        - "{{ ansible_facts['virtualization_type'] }}.yml"
+        - "main.yml"
+      paths:
+        - "defaults"
+  tags: bootstrap
+
+- name: Debug system facts
+  ansible.builtin.debug:
+    msg:
+      - "distribution: {{ ansible_facts['distribution'] }}"
+      - "release: {{ ansible_facts['distribution_release'] }}"
+      - "os_family: {{ ansible_facts['os_family'] }}"
+      - "virtualization: {{ ansible_facts['virtualization_type'] }}"
+      - "hostname: {{ bootstrap_hostname }}"
+      - "domainname: {{ bootstrap_domainname }}"
+      - "bootstrap_packages: {{ bootstrap_packages }}"
+  tags: bootstrap
+
+- name: Set hostname
+  ansible.builtin.hostname:
+    name: "{{ bootstrap_hostname }}"
   tags: bootstrap
 
 - name: Sanity check on file system permissions
@@ -27,83 +50,47 @@
     mode: "0755"
   tags: bootstrap
 
-- name: Ansible_virtualization_type
-  ansible.builtin.debug:
-    msg: "{{ ansible_virtualization_type }}"
-  tags: bootstrap
-
-- name: Bootstrap_packages
-  ansible.builtin.debug:
-    msg: "{{ bootstrap_packages }}"
-  tags: bootstrap
-
-- name: Gather virtualization type variables
-  ansible.builtin.include_vars: "{{ lookup('first_found', params) }}"
-  vars:
-    params:
-      files:
-        - "{{ ansible_virtualization_type }}.yml"
-        - main.yml
-      paths:
-        - "defaults"
-  tags: bootstrap
-
-- name: Ansible_distribution_release
-  ansible.builtin.debug:
-    msg: "{{ ansible_distribution_release }}"
-  tags: bootstrap
-
-- name: Ansible_distribution
-  ansible.builtin.debug:
-    msg: "{{ ansible_distribution }}"
-  tags: bootstrap
-
-- name: Ansible_os_family
-  ansible.builtin.debug:
-    msg: "{{ ansible_os_family }}"
-  tags: bootstrap
-
-- name: Ansible_os_family
-  ansible.builtin.debug:
-    msg: "ansible_os_family: {{ ansible_os_family }}"
-  tags: bootstrap
-
-- name: Debug hostname + domainname
-  ansible.builtin.debug:
-    msg: "host:{{ bootstrap_hostname }} domain:{{ bootstrap_domainname }}"
-  tags: bootstrap
-
+# OS family-specific tasks
+#
 - name: Include tasks debian.yml
   ansible.builtin.include_tasks: debian.yml
-  when: ansible_os_family == 'Debian'
+  when: ansible_facts['os_family'] == 'Debian'
   tags: bootstrap
 
 - name: Include tasks redhat.yml
   ansible.builtin.include_tasks: redhat.yml
-  when: ansible_os_family == 'RedHat'
+  when: ansible_facts['os_family'] == 'RedHat'
   tags: bootstrap
 
-- name: Include_tasks suse.yml
+- name: Include tasks suse.yml
   ansible.builtin.include_tasks: suse.yml
-  when: ansible_os_family == 'Suse' or ansible_os_family == 'openSUSE'
+  when: ansible_facts['os_family'] == 'Suse'
   tags: bootstrap
 
-- name: Set /etc/localtime
-  ansible.builtin.file:
-    src: "/usr/share/zoneinfo/{{ bootstrap_timezone }}"
-    dest: "/etc/localtime"
-    state: link
-    force: true
+# Common tasks for all OS families
+#
+- name: Set timezone
+  community.general.timezone:
+    name: "{{ bootstrap_timezone }}"
+  tags: bootstrap
+
+- name: Log sudo commands
+  ansible.builtin.copy:
+    content: |
+      Defaults        logfile="/var/log/sudo.log"
+
+    dest: "/etc/sudoers.d/logfile"
+    mode: "0440"
   tags: bootstrap
 
 - name: Own IP in /etc/hosts
   ansible.builtin.lineinfile:
     dest: "/etc/hosts"
     regexp: ".*{{ bootstrap_hostname }}$"
-    line: "{{ ansible_default_ipv4.address }}           {{ bootstrap_fqdn }} {{ bootstrap_hostname }}"
+    line: "{{ ansible_facts['default_ipv4']['address'] }}           {{ bootstrap_fqdn }} {{ bootstrap_hostname }}"
     state: "present"
   when:
-    - ansible_virtualization_type != "docker"
+    - ansible_facts['virtualization_type'] != "docker"
   tags: bootstrap
 
 - name: Other important hosts in /etc/hosts

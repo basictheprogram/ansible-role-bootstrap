@@ -1,43 +1,27 @@
 ---
-- name: Ansible_lsb
-  ansible.builtin.debug:
-    msg: "{{ ansible_lsb }}"
-  tags: bootstrap
-
-# Standardize on end_of_life[ansible_distribution_release], see defaults/main.yml
-#
 - name: Build reasonable value for ansible_distribution_release
   ansible.builtin.set_fact:
-    ansible_distribution_release: "{{ ansible_distribution }}{{ ansible_distribution_major_version }}"
+    ansible_distribution_release: "{{ ansible_facts['distribution'] }}{{ ansible_facts['distribution_major_version'] }}"
   tags: bootstrap
 
-# End of Life November 30th, 2020 set fact_end_of_life: true
-- name: End of life check
-  ansible.builtin.include_tasks: eol.yml
-  when:
-    - ansible_lsb.id == "CentOS"
-    - ansible_lsb.major_release|int == 6
+- name: Debug RedHat facts
+  ansible.builtin.debug:
+    msg:
+      - "distribution: {{ ansible_facts['distribution'] }}"
+      - "major_version: {{ ansible_facts['distribution_major_version'] }}"
   tags: bootstrap
 
-- name: Set hostname (RedHat > 6)
-  ansible.builtin.hostname:
-    name: "{{ bootstrap_hostname }}"
-    use: systemd
-  when:
-    - ansible_lsb.major_release|int > 6
-  tags: bootstrap
-
-- name: Package update and upgrade (yum)
-  ansible.builtin.yum:
+- name: Package update and upgrade (dnf)
+  ansible.builtin.dnf:
     name: "*"
     state: latest
     update_cache: true
   tags: bootstrap
 
-# See var/Debian.yml for bootstrap_packages
+# See var/RedHat.yml for bootstrap_packages
 #
-- name: Bootstrap packages (yum)
-  ansible.builtin.yum:
+- name: Bootstrap packages (dnf)
+  ansible.builtin.dnf:
     name: "{{ bootstrap_packages }}"
     state: "present"
   notify:

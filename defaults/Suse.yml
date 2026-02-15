@@ -2,8 +2,7 @@
 bootstrap_packages:
   - git-core
   - iptables
-  - ntp
-  - python
-  - python-simplejson
+  - chrony
+  - python3
   - traceroute
   - openssh

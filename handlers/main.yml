@@ -1,6 +1,4 @@
 ---
-# handlers file for roles/bootstrap
-
 - name: Update tzdata
   ansible.builtin.command: "/usr/sbin/dpkg-reconfigure --frontend noninteractive tzdata"
   register: result
@@ -50,12 +48,13 @@
   ansible.builtin.command: /usr/sbin/dpkg-reconfigure --frontend noninteractive openssh-server
   register: r
   failed_when: r.rc != 0
+  changed_when: r.rc == 0
   when:
-    - ansible_os_family == 'Debian'
+    - ansible_facts['os_family'] == 'Debian'
   tags: bootstrap
 
 - name: Set python3 as default
-  community.general.system.alternatives:
+  community.general.alternatives:
     name: "{{ bootstrap_python_alternatives.name }}"
     link: "{{ bootstrap_python_alternatives.link }}"
     path: "{{ bootstrap_python_alternatives.path }}"

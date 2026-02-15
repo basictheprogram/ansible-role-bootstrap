@@ -1,9 +1,4 @@
 ---
-- name: Set hostname
-  ansible.builtin.hostname:
-    name: "{{ bootstrap_hostname }}"
-  tags: bootstrap
-
 - name: Package update (apt)
   ansible.builtin.apt:
     update_cache: true
@@ -27,7 +22,7 @@
   tags: bootstrap
 
 - name: Ensure a locale exists
-  community.general.system.locale_gen:
+  community.general.locale_gen:
     name: "{{ bootstrap_locale | default('en_US.UTF-8') }}"
     state: present
   tags: bootstrap
@@ -37,15 +32,6 @@
   register: result
   failed_when: result.rc != 0
   changed_when: false
-  tags: bootstrap
-
-- name: Set /etc/timezone
-  ansible.builtin.template:
-    src: "etc/timezone.j2"
-    dest: "/etc/timezone"
-    mode: '0644'
-  notify:
-    - Update tzdata
   tags: bootstrap
 
 - name: Check for /etc/cloud/cloud.cfg
@@ -78,7 +64,7 @@
   tags: bootstrap
 
 - name: Set python3 as default
-  community.general.system.alternatives:
+  community.general.alternatives:
     name: "{{ bootstrap_python_alternatives.name }}"
     link: "{{ bootstrap_python_alternatives.link }}"
     path: "{{ bootstrap_python_alternatives.path }}"
@@ -87,25 +73,11 @@
     - bootstrap_python_alternatives is defined
   tags: bootstrap
 
-# Debian release 10 and newer have /etc/sudoer.d/
-#
-- name: Log sudo commands
-  ansible.builtin.copy:
-    content: |
-      Defaults        logfile="/var/log/sudo.log"
-
-    dest: "/etc/sudoers.d/logfile"
-    mode: "0440"
-  when:
-    - ansible_distribution != 'Ubuntu'
-    - ansible_lsb.major_release|int >= 10
-  tags: bootstrap
-
 # Configuration specific to Ubuntu (but not Debian)
 #
-- name: Check if ansible_distribution is Ubuntu
+- name: Include Ubuntu-specific tasks
   ansible.builtin.include_tasks: ubuntu.yml
-  when: ansible_distribution == 'Ubuntu'
+  when: ansible_facts['distribution'] == 'Ubuntu'
   tags: bootstrap
 
 - name: Tweaks to sysctl.conf
@@ -120,5 +92,5 @@
     loop_var: bootstrap_item
   when:
     - sysctl_conf is defined
-    - sysctl_conf | length > 0    # https://github.com/ansible/ansible-lint/issues/457
+    - sysctl_conf | length > 0 # https://github.com/ansible/ansible-lint/issues/457
   tags: bootstrap

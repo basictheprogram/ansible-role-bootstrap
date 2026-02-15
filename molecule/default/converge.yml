@@ -17,4 +17,4 @@
   pre_tasks:
 
   roles:
-    - role: bootstrap
+    - role: realtime.bootstrap

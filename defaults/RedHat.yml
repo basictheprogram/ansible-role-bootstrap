@@ -1,11 +1,9 @@
 ---
 bootstrap_packages:
-  - "redhat-lsb-core"
   - "git-core"
   - "iptables"
-  - "localepurge"
-  - "ntp"
+  - "chrony"
   - "traceroute"
-  - "python-apt"
-  - "ssh"
+  - "python3"
+  - "openssh-server"
 end_of_life: false

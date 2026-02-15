@@ -22,7 +22,7 @@
 # of CentOS 6.x
 - name: Attemping to set hostname (old school) (RedHat <= 6)
   ansible.builtin.lineinfile:
-    dest: "//etc/sysconfig/network"
+    dest: "/etc/sysconfig/network"
     regexp: "^HOSTNAME="
     line: "HOSTNAME={{ bootstrap_hostname }}.{{ bootstrap_domainname }}"
     state: "present"
