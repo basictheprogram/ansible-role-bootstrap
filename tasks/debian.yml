@@ -21,19 +21,6 @@
     - python3
   tags: bootstrap
 
-- name: Ensure a locale exists
-  community.general.locale_gen:
-    name: "{{ bootstrap_locale | default('en_US.UTF-8') }}"
-    state: present
-  tags: bootstrap
-
-- name: Set locale
-  ansible.builtin.command: "/usr/sbin/update-locale LANG={{ bootstrap_locale | default('en_US.UTF-8') }}"
-  register: result
-  failed_when: result.rc != 0
-  changed_when: false
-  tags: bootstrap
-
 - name: Check for /etc/cloud/cloud.cfg
   ansible.builtin.stat:
     path: /etc/cloud/cloud.cfg
