@@ -1,0 +1,94 @@
+---
+argument_specs:
+  main:
+    short_description: Bootstrap a Linux host
+    description: >
+      Set hostname, timezone, /etc/hosts entries, install base packages,
+      apply sysctl tweaks, configure cloud-init hostname preservation,
+      and manage SSH on Ubuntu, Debian, and EL hosts.
+    options:
+      bootstrap_hostname:
+        type: str
+        required: true
+        description: Short hostname to assign to the host.
+
+      bootstrap_domainname:
+        type: str
+        required: true
+        description: Domain name used to construct the FQDN.
+
+      bootstrap_fqdn:
+        type: str
+        required: false
+        description: >
+          Fully-qualified domain name. Defaults to
+          "{{ bootstrap_hostname }}.{{ bootstrap_domainname }}".
+
+      bootstrap_timezone:
+        type: str
+        required: true
+        description: >
+          Timezone name as accepted by community.general.timezone
+          (e.g. "America/Chicago").
+
+      bootstrap_locale:
+        type: str
+        required: false
+        default: "en_US.UTF-8"
+        description: Locale to configure on the host.
+
+      bootstrap_packages:
+        type: list
+        elements: str
+        required: false
+        default: []
+        description: >
+          List of packages to install. OS-specific defaults are loaded
+          via include_vars from vars/ and override this list.
+
+      bootstrap_etc_hosts:
+        type: list
+        elements: dict
+        required: false
+        description: >
+          Additional /etc/hosts entries. Each item must have
+          'hostname' and 'address' keys.
+        options:
+          hostname:
+            type: str
+            required: true
+            description: Hostname (or FQDN) to add.
+          address:
+            type: str
+            required: true
+            description: IP address for the hosts entry.
+
+      bootstrap_python_alternatives:
+        type: dict
+        required: false
+        description: >
+          Configuration for community.general.alternatives to set
+          python3 as the default python interpreter.
+        options:
+          name:
+            type: str
+            required: true
+          link:
+            type: str
+            required: true
+          path:
+            type: str
+            required: true
+          priority:
+            type: int
+            required: false
+            default: 50
+
+      sysctl_conf:
+        type: dict
+        required: false
+        default: {}
+        description: >
+          Dictionary of sysctl key/value pairs to apply via
+          ansible.posix.sysctl. Keys are sysctl parameter names,
+          values are the desired settings.

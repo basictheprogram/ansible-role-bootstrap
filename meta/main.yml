@@ -5,27 +5,37 @@ galaxy_info:
   namespace: realtime
   role_name: bootstrap
   author: "Bob Tanner"
-  description: Configure bootstrap
+  description: >
+    Bootstrap Linux hosts: set hostname, timezone, /etc/hosts, install base
+    packages, apply sysctl tweaks, configure cloud-init, and manage SSH.
+    Targets Ubuntu, Debian, and EL (RHEL/Rocky/Alma).
   company: "Real Time Enterprises, Inc."
+  issue_tracker_url: "https://github.com/realtimeprojects/ansible-role-netbox-bootstrap/issues"
   license: MIT
   min_ansible_version: "2.20"
   platforms:
     - name: Ubuntu
       versions:
-        - xenial
-        - bionic
-        - focal
         - jammy
         - noble
+        - resolute
     - name: Debian
       versions:
-        - stretch
-        - buster
         - bookworm
         - trixie
     - name: EL
       versions:
+        - "8"
         - "9"
+        - "10"
   galaxy_tags:
     - linux
     - ubuntu
+    - debian
+    - redhat
+    - bootstrap
+    - hostname
+    - timezone
+    - ssh
+    - sysctl
+    - cloudinit

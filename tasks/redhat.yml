@@ -11,13 +11,6 @@
       - "major_version: {{ ansible_facts['distribution_major_version'] }}"
   tags: bootstrap
 
-- name: Package update and upgrade (dnf)
-  ansible.builtin.dnf:
-    name: "*"
-    state: latest
-    update_cache: true
-  tags: bootstrap
-
 # See var/RedHat.yml for bootstrap_packages
 #
 - name: Bootstrap packages (dnf)

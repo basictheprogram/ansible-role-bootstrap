@@ -1,8 +1,0 @@
----
-bootstrap_packages:
-  - git-core
-  - iptables
-  - chrony
-  - python3
-  - traceroute
-  - openssh

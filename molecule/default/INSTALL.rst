@@ -19,4 +19,8 @@ widely recommended `'--user' flag`_ when invoking ``pip``.
 
 .. code-block:: bash
 
-    $ python3 -m pip install 'molecule[docker]'
+    $ python3 -m pip install -r molecule/requirements.txt
+
+The requirements file installs molecule, the Docker plugin, ansible-lint,
+pytest, and pytest-testinfra. Tests run via the testinfra verifier; there
+is no separate verify playbook.

@@ -1,0 +1,40 @@
+---
+- name: Assert minimum Ansible version
+  ansible.builtin.assert:
+    that:
+      - ansible_version.full is version('2.20', '>=')
+    fail_msg: "realtime.bootstrap requires ansible-core >= 2.20, found {{ ansible_version.full }}"
+    quiet: true
+  tags: bootstrap
+
+- name: Assert required variables are defined
+  ansible.builtin.assert:
+    that:
+      - bootstrap_hostname is defined
+      - bootstrap_hostname | length > 0
+      - bootstrap_domainname is defined
+      - bootstrap_domainname | length > 0
+      - bootstrap_timezone is defined
+      - bootstrap_timezone | length > 0
+    fail_msg: >
+      realtime.bootstrap requires bootstrap_hostname, bootstrap_domainname,
+      and bootstrap_timezone to be defined and non-empty.
+    quiet: true
+  tags: bootstrap
+
+- name: Assert bootstrap_etc_hosts entries have required keys
+  ansible.builtin.assert:
+    that:
+      - bootstrap_item.hostname is defined
+      - bootstrap_item.hostname | length > 0
+      - bootstrap_item.address is defined
+      - bootstrap_item.address | length > 0
+    fail_msg: >
+      bootstrap_etc_hosts entry is missing 'hostname' or 'address':
+      {{ bootstrap_item }}
+    quiet: true
+  loop: "{{ bootstrap_etc_hosts | default([]) }}"
+  loop_control:
+    loop_var: bootstrap_item
+    label: "{{ bootstrap_item.hostname | default('unknown') }}"
+  tags: bootstrap

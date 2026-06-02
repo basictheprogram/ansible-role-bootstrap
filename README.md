@@ -1,40 +1,106 @@
-# Role Name #
-A brief description of the role goes here.
+# realtime.bootstrap
 
-## Requirements ##
-Any pre-requisites that may not be covered by Ansible itself or the role should be mentioned here. For instance, if the role uses the EC2 module, it may be a good idea to mention in this section that the boto package is required.
+Bootstrap Linux hosts: set hostname, timezone, `/etc/hosts` entries, install
+base packages, apply sysctl tweaks, configure cloud-init hostname
+preservation, and manage SSH. Targets Ubuntu, Debian, and EL
+(RHEL/Rocky/Alma).
 
-## Role Variables ##
-A description of the settable variables for this role should go here, including any variables that are in defaults/main.yml, vars/main.yml, and any variables that can/should be set via parameters to the role. Any variables that are read from other roles and/or the global scope (ie. hostvars, group vars, etc.) should be mentioned here as well.
+## Requirements
 
-Available variable are listed below:
-````
+Ansible core >= 2.20.
+
+## Supported Platforms
+
+| OS     | Versions                                       |
+|--------|------------------------------------------------|
+| Ubuntu | jammy (22.04), noble (24.04), resolute (26.04) |
+| Debian | bookworm (12), trixie (13)                     |
+| EL     | 8, 9, 10                                       |
+
+## Role Variables
+
+Variables in `defaults/main.yml` are user-overridable:
+
+```yaml
+bootstrap_packages: []   # packages to install (OS defaults loaded from vars/)
+sysctl_conf: {}          # dict of sysctl key/value pairs to apply
+```
+
+Variables that must be set by the consumer (no defaults):
+
+```yaml
 bootstrap_hostname: "host0"
 bootstrap_domainname: "domain.com"
 bootstrap_fqdn: "{{ bootstrap_hostname }}.{{ bootstrap_domainname }}"
-
-bootstrap_locale: "en_US.UTF-8"
 bootstrap_timezone: "America/Chicago"
-
-bootstrap_etc_hosts:
-    - hostname: "host1.domain.com"
-      address: "192.168.100.1"
-    - hostname: "host2.domain.com"
-      address: "192.168.100.2"
-````
-## Dependencies ##
-A list of other roles hosted on Galaxy should go here, plus any details in regards to parameters that may need to be set for other roles, or variables that are used from other roles.
-
-## Example Playbook ##
-````
-- hosts: servers
-  roles:
-    - { role: bootstrap, become: yes }
 ```
 
-## License ##
-BSD
+Optional variables:
 
-## Author Information ##
-[Real Time Enterprises Inc.](http://www.real-time.com),
+```yaml
+bootstrap_locale: "en_US.UTF-8"
+
+bootstrap_etc_hosts:
+  - hostname: "host1.domain.com"
+    address: "192.168.100.1"
+
+bootstrap_python_alternatives:
+  name: python
+  link: /usr/bin/python
+  path: /usr/bin/python3
+  priority: 50
+```
+
+### OS-specific package defaults (vars/)
+
+OS-specific package lists are loaded at runtime via `include_vars` +
+`first_found` from `vars/`. The lookup order is: distribution release
+codename → distribution name → OS family → `main.yml` fallback. These
+are not intended for user override — set `bootstrap_packages` in your
+inventory if you need to add packages.
+
+| File              | Loaded for                  |
+|-------------------|-----------------------------|
+| `vars/jammy.yml`  | Ubuntu 22.04 (Jammy)        |
+| `vars/Ubuntu.yml` | All other Ubuntu releases   |
+| `vars/Debian.yml` | All Debian releases         |
+| `vars/RedHat.yml` | All EL releases             |
+| `vars/main.yml`   | Fallback (empty)            |
+
+## Task Flow
+
+1. **Gather OS vars** — load OS-specific package lists from `vars/`
+2. **Preflight** — assert Ansible >= 2.20, required variables are defined,
+   and `bootstrap_etc_hosts` entries have `hostname` and `address` keys
+3. **Set hostname** — via `ansible.builtin.hostname`
+4. **OS family tasks** — `debian.yml` or `redhat.yml`; installs packages,
+   handles cloud-init tweaks, sets python3 alternatives (Debian/Ubuntu),
+   applies sysctl (Debian)
+5. **Set timezone** — via `community.general.timezone`
+6. **Update /etc/hosts** — adds the bootstrap host entry and any entries
+   from `bootstrap_etc_hosts`
+
+## Dependencies
+
+None.
+
+## Example Playbook
+
+```yaml
+- hosts: servers
+  become: true
+  roles:
+    - role: realtime.bootstrap
+      vars:
+        bootstrap_hostname: "myhost"
+        bootstrap_domainname: "example.com"
+        bootstrap_timezone: "America/Chicago"
+```
+
+## License
+
+MIT
+
+## Author Information
+
 [Bob Tanner](https://github.com/basictheprogram)
