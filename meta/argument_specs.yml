@@ -44,7 +44,19 @@ argument_specs:
         default: []
         description: >
           List of packages to install. OS-specific defaults are loaded
-          via include_vars from vars/ and override this list.
+          via include_vars from vars/ and override this list. Use
+          bootstrap_packages_extra to add packages instead of overriding
+          this directly.
+
+      bootstrap_packages_extra:
+        type: list
+        elements: str
+        required: false
+        default: []
+        description: >
+          Additional packages to install alongside the OS-specific
+          defaults, without replacing them. Merged into bootstrap_packages
+          at runtime.
 
       bootstrap_etc_hosts:
         type: list

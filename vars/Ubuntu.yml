@@ -2,12 +2,11 @@
 bootstrap_packages:
   - "apt-transport-https"
   - "apt-utils"
-  - "deborphan"
   - "git-core"
   - "iptables"
   - "ifupdown"
   - "localepurge"
-  - "ntp"
+  - "chrony"
   - "traceroute"
   - "python3-apt"
   - "ssh"

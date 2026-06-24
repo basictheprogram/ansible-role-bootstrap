@@ -18,7 +18,7 @@
     install_recommends: false
     force_apt_get: true
   notify:
-    - python3
+    - Python3
   tags: bootstrap
 
 - name: Check for /etc/cloud/cloud.cfg

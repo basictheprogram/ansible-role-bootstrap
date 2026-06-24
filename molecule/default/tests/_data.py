@@ -26,6 +26,14 @@ REDHAT_PACKAGES = frozenset(
     ]
 )
 
+# Packages set via bootstrap_packages_extra in converge.yml; expected on
+# every host regardless of OS family
+EXTRA_PACKAGES = frozenset(
+    [
+        "tmux",
+    ]
+)
+
 _REDHAT_DISTROS = frozenset(
     [
         "rocky",

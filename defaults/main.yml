@@ -1,3 +1,4 @@
 ---
 bootstrap_packages: []
+bootstrap_packages_extra: []
 sysctl_conf: {}

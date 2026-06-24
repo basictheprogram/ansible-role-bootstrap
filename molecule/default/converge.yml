@@ -9,6 +9,8 @@
     bootstrap_fqdn: "{{ bootstrap_hostname }}.{{ bootstrap_domainname }}"
     bootstrap_locale: "en_US.UTF-8"
     bootstrap_timezone: "America/Chicago"
+    bootstrap_packages_extra:
+      - tmux
 
   environment:
     TZ: "America/Chicago"

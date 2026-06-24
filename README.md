@@ -22,8 +22,9 @@ Ansible core >= 2.20.
 Variables in `defaults/main.yml` are user-overridable:
 
 ```yaml
-bootstrap_packages: []   # packages to install (OS defaults loaded from vars/)
-sysctl_conf: {}          # dict of sysctl key/value pairs to apply
+bootstrap_packages: []         # packages to install (OS defaults loaded from vars/)
+bootstrap_packages_extra: []   # extra packages to install alongside OS defaults
+sysctl_conf: {}                 # dict of sysctl key/value pairs to apply
 ```
 
 Variables that must be set by the consumer (no defaults):
@@ -56,8 +57,12 @@ bootstrap_python_alternatives:
 OS-specific package lists are loaded at runtime via `include_vars` +
 `first_found` from `vars/`. The lookup order is: distribution release
 codename → distribution name → OS family → `main.yml` fallback. These
-are not intended for user override — set `bootstrap_packages` in your
-inventory if you need to add packages.
+are not intended for user override — set `bootstrap_packages_extra` in
+your inventory to add packages on top of the OS defaults. Setting
+`bootstrap_packages` directly replaces the OS defaults entirely; don't
+reference `bootstrap_packages` in its own definition (e.g.
+`"{{ bootstrap_packages + [...] }}"`) — it causes infinite template
+recursion since Ansible resolves the name against itself.
 
 | File              | Loaded for                  |
 |-------------------|-----------------------------|
@@ -69,7 +74,8 @@ inventory if you need to add packages.
 
 ## Task Flow
 
-1. **Gather OS vars** — load OS-specific package lists from `vars/`
+1. **Gather OS vars** — load OS-specific package lists from `vars/`, then
+   merge in `bootstrap_packages_extra`
 2. **Preflight** — assert Ansible >= 2.20, required variables are defined,
    and `bootstrap_etc_hosts` entries have `hostname` and `address` keys
 3. **Set hostname** — via `ansible.builtin.hostname`

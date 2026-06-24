@@ -25,6 +25,11 @@
         - "vars"
   tags: bootstrap
 
+- name: Merge bootstrap_packages_extra into bootstrap_packages
+  ansible.builtin.set_fact:
+    bootstrap_packages: "{{ bootstrap_packages + bootstrap_packages_extra }}"
+  tags: bootstrap
+
 - name: Run preflight assertions
   ansible.builtin.include_tasks: preflight.yml
   tags: bootstrap
