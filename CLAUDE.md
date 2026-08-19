@@ -123,16 +123,15 @@ If a task touches one of these, leave a `# TODO(open-q):` comment:
 Work one section at a time. Each item = one focused session and one
 commit. Stop and verify between items.
 
-1. Step 3 — Fix `include_vars` paths (defaults/ → vars/) and loop_var prefixes
-2. Step 5 — Refactor meta/main.yml: drop EOL platforms, expand galaxy_tags
-3. Step 6 — Move OS-specific defaults/ files → vars/
-4. Step 7 — Create tasks/preflight.yml and wire into tasks/main.yml
+1. Step 3 — Verify `include_vars` paths and loop_var prefixes; audit orphaned task files (`eol.yml`, `docker.yml`)
+2. Step 4 — ansible-lint clean pass after Step 3 changes
+3. Step 5 — Refactor meta/main.yml: remove `platforms:` key, fold into `description:`, expand galaxy_tags
+4. Step 5b — Stack copyright line in LICENSE
 5. Step 8 — Rewrite README to reflect current state
-6. Step 9 — Update molecule platform matrix and switch to testinfra verifier
+6. Step 9 — Update molecule.yml platform matrix and switch to testinfra verifier
 7. Step 10 — Rewrite converge.yml to be self-contained
 8. Step 11 — Replace molecule fixtures with anonymous test data
-9. Step 12 — Create pytest-testinfra test suite
-10. Step 13 — Add molecule/requirements.txt
+9. Step 12 — Expand pytest-testinfra test suite (add test_config.py)
 
 ### Consumer side notes
 

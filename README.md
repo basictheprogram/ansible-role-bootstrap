@@ -2,20 +2,25 @@
 
 Bootstrap Linux hosts: set hostname, timezone, `/etc/hosts` entries, install
 base packages, apply sysctl tweaks, configure cloud-init hostname
-preservation, and manage SSH. Targets Ubuntu, Debian, and EL
-(RHEL/Rocky/Alma).
+preservation, and manage SSH. Supports Ubuntu (jammy, noble, resolute),
+Debian (trixie), and EL 9/10 (RHEL/Rocky/Alma).
 
 ## Requirements
 
-Ansible core >= 2.20.
+Ansible core >= 2.20. The `community.general` collection is required
+(declared in `requirements.yml`); install with:
+
+```
+ansible-galaxy collection install -r requirements.yml
+```
 
 ## Supported Platforms
 
 | OS     | Versions                                       |
 |--------|------------------------------------------------|
 | Ubuntu | jammy (22.04), noble (24.04), resolute (26.04) |
-| Debian | bookworm (12), trixie (13)                     |
-| EL     | 8, 9, 10                                       |
+| Debian | trixie (13)                                    |
+| EL     | 9, 10                                          |
 
 ## Role Variables
 

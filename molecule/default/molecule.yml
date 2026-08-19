@@ -27,13 +27,6 @@ platforms:
     privileged: true
     pre_build_image: true
   # Debian
-  - name: debian-bookworm
-    image: "geerlingguy/docker-debian12-ansible:latest"
-    command: ""
-    volumes:
-      - /sys/fs/cgroup:/sys/fs/cgroup:ro
-    privileged: true
-    pre_build_image: true
   - name: debian-trixie
     image: "geerlingguy/docker-debian13-ansible:latest"
     command: ""
@@ -44,6 +37,13 @@ platforms:
   # EL
   - name: el-9
     image: "geerlingguy/docker-rockylinux9-ansible:latest"
+    command: ""
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:ro
+    privileged: true
+    pre_build_image: true
+  - name: el-10
+    image: "geerlingguy/docker-rockylinux10-ansible:latest"
     command: ""
     volumes:
       - /sys/fs/cgroup:/sys/fs/cgroup:ro

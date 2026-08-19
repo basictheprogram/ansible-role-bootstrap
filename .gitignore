@@ -1,8 +1,9 @@
-*.py[cod]
 .ansible/
-.cache/
-.venv/
 __pycache__/
-molecule/.cache/
+*.py[cod]
+.env
+.venv/
 venv/
+.cache/
+molecule/.cache/
 zzz.diff
