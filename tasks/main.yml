@@ -46,9 +46,13 @@
       - "bootstrap_packages: {{ bootstrap_packages }}"
   tags: bootstrap
 
+# Docker bind-mounts /etc/hostname, so the name cannot be changed from inside
+# a container; skip it there, as /etc/hosts is below.
 - name: Set hostname
   ansible.builtin.hostname:
     name: "{{ bootstrap_hostname }}"
+  when:
+    - ansible_facts['virtualization_type'] != "docker"
   tags: bootstrap
 
 - name: Sanity check on file system permissions
