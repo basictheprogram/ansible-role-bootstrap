@@ -3,27 +3,22 @@
 Items flagged during the ansible-sync-role sessions (2026-08-19 and
 2026-12-10) that are not resolved. Resolved on 2026-12-10 and removed
 from this list: deleting `tasks/eol.yml`, `tasks/docker.yml` and the
-empty `tasks/ubuntu.yml` (and its `include_tasks`), and dropping the
-never-implemented `bootstrap_locale` from the docs.
+empty `tasks/ubuntu.yml`, `templates/etc/timezone.j2`, the unused `ssh_*`
+and `end_of_life` variables and `vars/jammy.yml` (Ubuntu 22.04 support
+dropped), and wiring in `bootstrap_locale`. Added the `LICENSE`, the CI
+workflow and Dependabot.
 
-## Uncommitted work that is not part of the sync
-
-These were already modified in the working tree before the sync and were
-left alone. Commit them separately from the sync changes:
-
-* `tasks/debian.yml` and `meta/argument_specs.yml` — tolerate sysctls the
-  host kernel refuses inside an LXC container
-* `vars/jammy.yml` — `python-apt` becomes `python3-apt`
-* `.pre-commit-config.yaml` — the commented-out `jumanjihouse` hooks were
-  removed (kept on purpose; it differs from the template)
-
-## Behavior changes made by the sync (call out in the commit)
+## Behavior changes made since the last release (call out when releasing)
 
 * **Preflight now fails on unsupported OS families.** A host whose
   `os_family` is neither Debian nor RedHat used to get a partial
   bootstrap (hostname, timezone, `/etc/hosts`, no packages); it now
   fails in preflight. Breaking for any consumer that ran the role
   against, for example, SUSE.
+* **Ubuntu 22.04 (jammy) is no longer supported or tested.** Its
+  release-specific vars file is gone, so a jammy host gets the
+  `vars/Ubuntu.yml` package list (chrony, no ntp, no deborphan, no
+  locales). Breaking.
 * **`tasks/redhat.yml` notified `python3`, but the handler listens on
   `Python3`.** On EL the play failed with "requested handler 'python3'
   was not found" whenever the `dnf` task changed something. Fixed by
@@ -32,6 +27,13 @@ left alone. Commit them separately from the sync changes:
   `bootstrap_hostname.bootstrap_domainname`, as `meta/argument_specs.yml`
   already claimed. Previously omitting it failed in the `/etc/hosts`
   task. Consumers that set it are unaffected.
+* **`bootstrap_locale` is a new optional variable with no default.** On
+  Debian and Ubuntu, setting it writes `LANG=<value>` to
+  `/etc/default/locale`; unset leaves the locale alone, so existing hosts
+  are unchanged. The role does not generate the locale, so it must
+  already exist on the host. Decide later whether it should default to
+  something (for example `en_US.UTF-8`); a default would rewrite
+  `/etc/default/locale` on every existing host.
 
 ## Decide later
 
@@ -45,37 +47,26 @@ left alone. Commit them separately from the sync changes:
     of all hostvars and environment. Wiring them in would write secrets
     to disk, so it would need a `dest`, `mode: "0600"` and `no_log`.
     Recommend removing.
-  * `templates/etc/timezone.j2` — duplicates what
-    `community.general.timezone` already does. Recommend removing.
-  * `templates/etc/default/locale.j2` — needs `bootstrap_locale`, which
-    no longer exists. Wiring it in means a new `bootstrap_locale`
-    default, a `template:` task to `/etc/default/locale` and a test.
   * `files/00docker-defaults` — apt `Install-Suggests "false"`. Wiring it
     in means a `copy:` task to `/etc/apt/apt.conf.d/00docker-defaults`
     on Debian-family hosts.
-* **Unused variables in `vars/`:** `ssh_host_keys_dir`,
-  `ssh_client_config_file`, `ssh_server_config_file` and
-  `ssh_host_rsa_key_size` (`Debian.yml`, `Ubuntu.yml`, `jammy.yml`), and
-  `end_of_life: false` in `RedHat.yml`. Nothing reads them.
-* **`vars/jammy.yml` installs `ntp`**, while the other releases install
-  `chrony`. Intentional?
 * **`tasks/redhat.yml` sets `ansible_distribution_release`** with
   `set_fact`, and nothing reads it afterwards. Probably dead.
-* **`LICENSE` is missing**, although `meta/main.yml` and the README say
-  MIT. Add one with the right copyright holder and year (not invented
-  here).
 * **`ansible.cfg` is tracked** with `debug=True`, `keep_remote_files=True`
   and `/workspace/...` paths. `debug=True` floods `ansible-lint` output.
+  The CI workflow overrides `ANSIBLE_COLLECTIONS_PATH` and `ANSIBLE_DEBUG`
+  because of it.
+* **`.ansible-lint` differs from the template** by the `mock_modules`
+  entries for `ansible.posix.sysctl`, `community.general.alternatives` and
+  `community.general.timezone`. The CI lint job has only ansible-core, so
+  they are needed there. Consider adding such entries to the template
+  mechanism instead of editing each role's copy.
 
 ## Test and CI gaps
 
-* **No CI.** The role has no `.github/` workflow, so molecule has never
-  run in CI (and local molecule runs are not allowed). Everything below
-  is unverified until it does. When adding CI, add `mock_modules` entries
-  to `.ansible-lint` for `ansible.posix.sysctl`,
-  `community.general.alternatives` and `community.general.timezone`, as
-  the docker_nginx role does; the shared file only mocks docker and
-  windows modules.
+* **CI has not run yet.** The workflow, Dependabot config and molecule
+  scenario fixes are committed but unpushed, and local molecule runs are
+  not allowed, so every test below is unverified until the first run.
 * **`test_etc_hosts_contains_fqdn` may fail under Docker.** The role
   skips the `/etc/hosts` update when `virtualization_type` is `docker`
   (the file is bind-mounted), yet the test asserts the FQDN is in it.
@@ -86,7 +77,7 @@ left alone. Commit them separately from the sync changes:
   resolves to `/usr/share/zoneinfo/America/Chicago`.
 * **Not exercised by `converge.yml`:** `bootstrap_etc_hosts` (the bind
   mount makes it fail under Docker), `sysctl_conf`,
-  `bootstrap_python_alternatives`, the cloud-init edits, and the new
+  `bootstrap_python_alternatives`, the cloud-init edits, and the
   `bootstrap_fqdn` default (`converge.yml` sets it explicitly).
 * **`molecule/default/verify.yml`** is the placeholder "Example
   assertion" playbook and is unused with the testinfra verifier.
@@ -103,3 +94,6 @@ left alone. Commit them separately from the sync changes:
   (`molecule-plugins[docker]` before `molecule`, `pytest-testinfra`
   before `pytest`), so copying it verbatim makes the hook fail and
   rewrite it. Fix the asset's order.
+* The ansible-sync-role skill never creates a `LICENSE`, a CI workflow or
+  a Dependabot config, and it does not flag a platform that is close to
+  its end of life (only one already past it).

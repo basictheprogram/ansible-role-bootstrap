@@ -132,15 +132,14 @@ Already in place: preflight assertions (Ansible version, OS family,
 required variables, `bootstrap_etc_hosts` keys), `meta/main.yml` without
 a `platforms:` key, a molecule matrix of noble/resolute, trixie and
 EL 9/10 with the testinfra verifier, `requirements.yml` (`ansible.posix`
-and `community.general`). What remains, with details in `TODO.md`:
+and `community.general`), `LICENSE`, `.github/workflows/ci.yml` and
+`.github/dependabot.yml`. What remains, with details in `TODO.md`:
 
 1. Decide what to do with the seven handlers nothing notifies, the
-   unreferenced `templates/*` and `files/00docker-defaults`, and the
-   unused `ssh_*` and `end_of_life` variables in `vars/`
-2. Add a `LICENSE` file (`meta/main.yml` says MIT, none exists)
-3. Add CI (no `.github/` workflow exists); molecule has never run in CI,
-   so the tests are unverified under the Docker driver
-4. Replace the placeholder `molecule/default/verify.yml` and add a
+   unreferenced `templates/dump*.j2` and `files/00docker-defaults`
+2. Push so CI runs; molecule has never run, so the tests are unverified
+   under the Docker driver
+3. Replace the placeholder `molecule/default/verify.yml` and add a
    timezone test
 
 ### Consumer side notes
@@ -148,6 +147,9 @@ and `community.general`). What remains, with details in `TODO.md`:
 * Required from the consumer: `bootstrap_hostname`, `bootstrap_domainname`
   and `bootstrap_timezone`. `bootstrap_fqdn` defaults to
   `bootstrap_hostname.bootstrap_domainname` and may be overridden.
+* Optional `bootstrap_locale` (Debian and Ubuntu only) writes `LANG=` to
+  `/etc/default/locale`; unset leaves the locale alone. The locale must
+  already be generated on the host.
 * Add packages with `bootstrap_packages_extra`. Setting
   `bootstrap_packages` replaces the OS defaults from `vars/`, and it must
   never reference itself (infinite template recursion).
