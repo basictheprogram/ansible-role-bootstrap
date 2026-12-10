@@ -67,6 +67,15 @@
     sysctl_set: true
     state: present
     reload: true
+  register: bootstrap_sysctl
+  # Inside an LXC container the host kernel owns many sysctls (for example
+  # fs.inotify.*), so the write is refused. Set those on the container host
+  # instead; any other failure, or a refusal outside LXC, still fails.
+  failed_when:
+    - bootstrap_sysctl.failed | default(false)
+    - >-
+      ansible_facts['virtualization_type'] != 'lxc' or
+      'permission denied' not in (bootstrap_sysctl.msg | default('') | lower)
   loop: "{{ query('dict', sysctl_conf) }}"
   loop_control:
     loop_var: bootstrap_item

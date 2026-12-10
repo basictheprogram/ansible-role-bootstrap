@@ -97,4 +97,7 @@ argument_specs:
         description: >
           Dictionary of sysctl key/value pairs to apply via
           ansible.posix.sysctl. Keys are sysctl parameter names,
-          values are the desired settings.
+          values are the desired settings. Inside an LXC container,
+          keys the host kernel owns (for example fs.inotify.*) are
+          skipped when the kernel refuses them; set those on the
+          container host.
