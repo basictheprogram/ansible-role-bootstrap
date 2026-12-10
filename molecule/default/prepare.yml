@@ -22,7 +22,7 @@
         autoremove: true
         autoclean: true
       changed_when: false
-      when: ansible_os_family == 'Debian'
+      when: ansible_facts['os_family'] == 'Debian'
 
     - name: PREPARE install packages
       ansible.builtin.apt:
