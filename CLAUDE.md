@@ -1,8 +1,11 @@
 # Claude Code project notes — realtime.bootstrap
 
-Bootstrap Linux hosts: set hostname, timezone, `/etc/hosts`, install base
-packages, apply sysctl tweaks, configure cloud-init, and manage SSH.
-Targets Ubuntu, Debian, and EL (RHEL/Rocky/Alma) via OS-family task files.
+Bootstrap Linux hosts: set hostname, timezone and `/etc/hosts` entries,
+install base packages, apply sysctl tweaks (Debian and Ubuntu only), and
+keep cloud-init from rewriting the hostname. Targets Ubuntu (jammy, noble,
+resolute), Debian (trixie), and EL 9/10 (RHEL/Rocky/Alma) through
+OS-family task files (`debian.yml`, `redhat.yml`). The role does not
+manage SSH beyond installing the `ssh`/`openssh-server` package.
 
 ---
 
@@ -99,14 +102,18 @@ No DESIGN.md found — add one.
 
 ### Secrets
 
+Role-specific secret variable names:
+
 No secret variables detected. This role does not manage credentials,
-tokens, keys, or passwords directly.
+tokens, keys, or passwords directly. `ssh_host_keys_dir` and
+`ssh_host_rsa_key_size` in `vars/` match a `_key` name pattern but are a
+path and a size, not secrets.
 
 ### Commit scopes
 
 Role-specific subsystem scopes: `hostname`, `timezone`, `hosts`,
-`packages`, `sysctl`, `ssh`, `cloudinit`, `docker`, `debian`, `ubuntu`,
-`redhat`, `suse`
+`packages`, `sysctl`, `cloudinit`, `preflight`, `handlers`, `debian`,
+`ubuntu`, `redhat`, `molecule`
 
 ### Settled decisions
 
@@ -123,19 +130,32 @@ If a task touches one of these, leave a `# TODO(open-q):` comment:
 Work one section at a time. Each item = one focused session and one
 commit. Stop and verify between items.
 
-1. Step 3 — Verify `include_vars` paths and loop_var prefixes; audit orphaned task files (`eol.yml`, `docker.yml`)
-2. Step 4 — ansible-lint clean pass after Step 3 changes
-3. Step 5 — Refactor meta/main.yml: remove `platforms:` key, fold into `description:`, expand galaxy_tags
-4. Step 5b — Stack copyright line in LICENSE
-5. Step 8 — Rewrite README to reflect current state
-6. Step 9 — Update molecule.yml platform matrix and switch to testinfra verifier
-7. Step 10 — Rewrite converge.yml to be self-contained
-8. Step 11 — Replace molecule fixtures with anonymous test data
-9. Step 12 — Expand pytest-testinfra test suite (add test_config.py)
+Already in place: preflight assertions (Ansible version, OS family,
+required variables, `bootstrap_etc_hosts` keys), `meta/main.yml` without
+a `platforms:` key, a molecule matrix of jammy/noble/resolute, trixie and
+EL 9/10 with the testinfra verifier, `requirements.yml` (`ansible.posix`
+and `community.general`). What remains, with details in `TODO.md`:
+
+1. Decide what to do with the seven handlers nothing notifies, the
+   unreferenced `templates/*` and `files/00docker-defaults`, and the
+   unused `ssh_*` and `end_of_life` variables in `vars/`
+2. Add a `LICENSE` file (`meta/main.yml` says MIT, none exists)
+3. Add CI (no `.github/` workflow exists); molecule has never run in CI,
+   so the tests are unverified under the Docker driver
+4. Replace the placeholder `molecule/default/verify.yml` and add a
+   timezone test
 
 ### Consumer side notes
 
-<!-- TODO: fill in consumer notes -->
+* Required from the consumer: `bootstrap_hostname`, `bootstrap_domainname`
+  and `bootstrap_timezone`. `bootstrap_fqdn` defaults to
+  `bootstrap_hostname.bootstrap_domainname` and may be overridden.
+* Add packages with `bootstrap_packages_extra`. Setting
+  `bootstrap_packages` replaces the OS defaults from `vars/`, and it must
+  never reference itself (infinite template recursion).
+* `sysctl_conf` is applied on Debian and Ubuntu only. Inside an LXC
+  container, keys the host kernel owns (for example `fs.inotify.*`) are
+  skipped when refused; set those on the container host.
 
 ---
 
@@ -228,8 +248,8 @@ Common Ansible role scopes: `tasks`, `handlers`, `templates`,
 `defaults`, `vars`, `meta`, `molecule`, `docker`.
 
 Role-specific subsystem scopes: `hostname`, `timezone`, `hosts`,
-`packages`, `sysctl`, `ssh`, `cloudinit`, `docker`, `debian`, `ubuntu`,
-`redhat`, `suse`
+`packages`, `sysctl`, `cloudinit`, `preflight`, `handlers`, `debian`,
+`ubuntu`, `redhat`, `molecule`
 
 Only include a scope when it adds clarity. Prefer a subsystem scope
 for feature-driven changes (e.g., `feat(tls): ...`) and a role-layout
