@@ -9,7 +9,7 @@ bootstrap_packages:
   - "localepurge"
   - "ntp"
   - "traceroute"
-  - "python-apt"
+  - "python3-apt"
   - "ssh"
 
 # Paths of the config files
