@@ -133,13 +133,12 @@ required variables, `bootstrap_etc_hosts` keys), `meta/main.yml` without
 a `platforms:` key, a molecule matrix of noble/resolute, trixie and
 EL 9/10 with the testinfra verifier, `requirements.yml` (`ansible.posix`
 and `community.general`), `LICENSE`, `.github/workflows/ci.yml` and
-`.github/dependabot.yml`. What remains, with details in `TODO.md`:
+`.github/dependabot.yml`, with CI green on all platforms. What remains,
+with details in `TODO.md`:
 
 1. Decide what to do with the seven handlers nothing notifies, the
    unreferenced `templates/dump*.j2` and `files/00docker-defaults`
-2. Push so CI runs; molecule has never run, so the tests are unverified
-   under the Docker driver
-3. Replace the placeholder `molecule/default/verify.yml` and add a
+2. Replace the placeholder `molecule/default/verify.yml` and add a
    timezone test
 
 ### Consumer side notes

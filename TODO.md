@@ -19,6 +19,11 @@ workflow and Dependabot.
   release-specific vars file is gone, so a jammy host gets the
   `vars/Ubuntu.yml` package list (chrony, no ntp, no deborphan, no
   locales). Breaking.
+* **Docker containers keep the hostname Docker gave them.** The
+  `Set hostname` task now has the same `virtualization_type != docker`
+  guard as the `/etc/hosts` update, because Docker bind-mounts
+  `/etc/hostname` and the task failed with "Device or resource busy".
+  No change on VMs, bare metal or LXC.
 * **`tasks/redhat.yml` notified `python3`, but the handler listens on
   `Python3`.** On EL the play failed with "requested handler 'python3'
   was not found" whenever the `dnf` task changed something. Fixed by
@@ -64,21 +69,23 @@ workflow and Dependabot.
 
 ## Test and CI gaps
 
-* **CI has not run yet.** The workflow, Dependabot config and molecule
-  scenario fixes are committed but unpushed, and local molecule runs are
-  not allowed, so every test below is unverified until the first run.
-* **`test_etc_hosts_contains_fqdn` may fail under Docker.** The role
-  skips the `/etc/hosts` update when `virtualization_type` is `docker`
-  (the file is bind-mounted), yet the test asserts the FQDN is in it.
-  Check on the first CI run.
+* **CI passes** (run 48609543387: lint plus 5 platforms on ansible-core
+  2.20 and latest; converge, idempotence and verify). Molecule runs only
+  in CI; local runs are not allowed.
+* **Under Docker the role skips the hostname and `/etc/hosts` tasks**
+  (both files are bind-mounted). The molecule platforms set
+  `hostname: bootstrap.molecule.test` instead, so the hostname and FQDN
+  tests check what Docker wrote, not what the role did. The role's own
+  hostname and `/etc/hosts` logic is therefore not exercised by CI. Test
+  it on a VM or LXC host if it changes.
 * **Timezone assertion** — add `test_timezone`. `conftest.py`'s
   `host_facts` fixture reads `/etc/timezone`, which does not exist on EL,
   and no test uses the fixture. A portable check is that `/etc/localtime`
   resolves to `/usr/share/zoneinfo/America/Chicago`.
 * **Not exercised by `converge.yml`:** `bootstrap_etc_hosts` (the bind
   mount makes it fail under Docker), `sysctl_conf`,
-  `bootstrap_python_alternatives`, the cloud-init edits, and the
-  `bootstrap_fqdn` default (`converge.yml` sets it explicitly).
+  `bootstrap_python_alternatives`, the cloud-init edits, the hostname
+  task, and the `bootstrap_fqdn` default (`converge.yml` sets it explicitly).
 * **`molecule/default/verify.yml`** is the placeholder "Example
   assertion" playbook and is unused with the testinfra verifier.
 
