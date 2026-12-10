@@ -1,9 +1,0 @@
----
-# tasks file for roles/docker
-
-- name: Locale-gen
-  ansible.builtin.command: /usr/sbin/locale-gen {{ bootstrap_locale | default('en_US.UTF-8') }}
-  register: result
-  failed_when: result.rc != 0
-  changed_when: false
-  tags: bootstrap

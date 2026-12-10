@@ -60,13 +60,6 @@
     - bootstrap_python_alternatives is defined
   tags: bootstrap
 
-# Configuration specific to Ubuntu (but not Debian)
-#
-- name: Include Ubuntu-specific tasks
-  ansible.builtin.include_tasks: ubuntu.yml
-  when: ansible_facts['distribution'] == 'Ubuntu'
-  tags: bootstrap
-
 - name: Tweaks to sysctl.conf
   ansible.posix.sysctl:
     name: "{{ bootstrap_item.key }}"
