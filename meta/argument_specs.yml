@@ -4,8 +4,8 @@ argument_specs:
     short_description: Bootstrap a Linux host
     description: >
       Set hostname, timezone, /etc/hosts entries, install base packages,
-      apply sysctl tweaks, configure cloud-init hostname preservation,
-      and manage SSH on Ubuntu, Debian, and EL hosts.
+      apply sysctl tweaks, and configure cloud-init hostname preservation
+      on Ubuntu, Debian, and EL hosts.
     options:
       bootstrap_hostname:
         type: str
@@ -30,12 +30,6 @@ argument_specs:
         description: >
           Timezone name as accepted by community.general.timezone
           (e.g. "America/Chicago").
-
-      bootstrap_locale:
-        type: str
-        required: false
-        default: "en_US.UTF-8"
-        description: Locale to configure on the host.
 
       bootstrap_packages:
         type: list

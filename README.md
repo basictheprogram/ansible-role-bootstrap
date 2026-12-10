@@ -1,14 +1,14 @@
 # realtime.bootstrap
 
 Bootstrap Linux hosts: set hostname, timezone, `/etc/hosts` entries, install
-base packages, apply sysctl tweaks, configure cloud-init hostname
-preservation, and manage SSH. Supports Ubuntu (jammy, noble, resolute),
-Debian (trixie), and EL 9/10 (RHEL/Rocky/Alma).
+base packages, apply sysctl tweaks, and configure cloud-init hostname
+preservation. Supports Ubuntu (jammy, noble, resolute), Debian (trixie),
+and EL 9/10 (RHEL/Rocky/Alma).
 
 ## Requirements
 
-Ansible core >= 2.20. The `community.general` collection is required
-(declared in `requirements.yml`); install with:
+Ansible core >= 2.20. The `ansible.posix` and `community.general`
+collections are required (declared in `requirements.yml`); install with:
 
 ```
 ansible-galaxy collection install -r requirements.yml
@@ -29,6 +29,7 @@ Variables in `defaults/main.yml` are user-overridable:
 ```yaml
 bootstrap_packages: []         # packages to install (OS defaults loaded from vars/)
 bootstrap_packages_extra: []   # extra packages to install alongside OS defaults
+bootstrap_fqdn: "{{ bootstrap_hostname }}.{{ bootstrap_domainname }}"  # FQDN for /etc/hosts
 sysctl_conf: {}                 # dict of sysctl key/value pairs to apply
 ```
 
@@ -37,15 +38,12 @@ Variables that must be set by the consumer (no defaults):
 ```yaml
 bootstrap_hostname: "host0"
 bootstrap_domainname: "domain.com"
-bootstrap_fqdn: "{{ bootstrap_hostname }}.{{ bootstrap_domainname }}"
 bootstrap_timezone: "America/Chicago"
 ```
 
 Optional variables:
 
 ```yaml
-bootstrap_locale: "en_US.UTF-8"
-
 bootstrap_etc_hosts:
   - hostname: "host1.domain.com"
     address: "192.168.100.1"
@@ -81,8 +79,9 @@ recursion since Ansible resolves the name against itself.
 
 1. **Gather OS vars** — load OS-specific package lists from `vars/`, then
    merge in `bootstrap_packages_extra`
-2. **Preflight** — assert Ansible >= 2.20, required variables are defined,
-   and `bootstrap_etc_hosts` entries have `hostname` and `address` keys
+2. **Preflight** — assert Ansible >= 2.20, the OS family is Debian or
+   RedHat, required variables are defined, and `bootstrap_etc_hosts`
+   entries have `hostname` and `address` keys
 3. **Set hostname** — via `ansible.builtin.hostname`
 4. **OS family tasks** — `debian.yml` or `redhat.yml`; installs packages,
    handles cloud-init tweaks, sets python3 alternatives (Debian/Ubuntu),
