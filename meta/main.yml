@@ -8,8 +8,8 @@ galaxy_info:
   description: >
     Bootstrap Linux hosts: set hostname, timezone, /etc/hosts, install base
     packages, apply sysctl tweaks, and keep cloud-init from rewriting the
-    hostname. Supports Ubuntu (jammy, noble, resolute), Debian (trixie), and
-    EL 9/10 (RHEL/Rocky/Alma).
+    hostname. Supports Ubuntu (noble, resolute), Debian (trixie), and EL
+    9/10 (RHEL/Rocky/Alma).
   company: "Real Time Enterprises, Inc."
   issue_tracker_url: "https://github.com/basictheprogram/ansible-role-bootstrap/issues"
   license: MIT

@@ -2,7 +2,7 @@
 
 Bootstrap Linux hosts: set hostname, timezone and `/etc/hosts` entries,
 install base packages, apply sysctl tweaks (Debian and Ubuntu only), and
-keep cloud-init from rewriting the hostname. Targets Ubuntu (jammy, noble,
+keep cloud-init from rewriting the hostname. Targets Ubuntu (noble,
 resolute), Debian (trixie), and EL 9/10 (RHEL/Rocky/Alma) through
 OS-family task files (`debian.yml`, `redhat.yml`). The role does not
 manage SSH beyond installing the `ssh`/`openssh-server` package.
@@ -132,7 +132,7 @@ commit. Stop and verify between items.
 
 Already in place: preflight assertions (Ansible version, OS family,
 required variables, `bootstrap_etc_hosts` keys), `meta/main.yml` without
-a `platforms:` key, a molecule matrix of jammy/noble/resolute, trixie and
+a `platforms:` key, a molecule matrix of noble/resolute, trixie and
 EL 9/10 with the testinfra verifier, `requirements.yml` (`ansible.posix`
 and `community.general`). What remains, with details in `TODO.md`:
 

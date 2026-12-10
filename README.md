@@ -2,8 +2,8 @@
 
 Bootstrap Linux hosts: set hostname, timezone, `/etc/hosts` entries, install
 base packages, apply sysctl tweaks, and configure cloud-init hostname
-preservation. Supports Ubuntu (jammy, noble, resolute), Debian (trixie),
-and EL 9/10 (RHEL/Rocky/Alma).
+preservation. Supports Ubuntu (noble, resolute), Debian (trixie), and
+EL 9/10 (RHEL/Rocky/Alma).
 
 ## Requirements
 
@@ -16,11 +16,11 @@ ansible-galaxy collection install -r requirements.yml
 
 ## Supported Platforms
 
-| OS     | Versions                                       |
-|--------|------------------------------------------------|
-| Ubuntu | jammy (22.04), noble (24.04), resolute (26.04) |
-| Debian | trixie (13)                                    |
-| EL     | 9, 10                                          |
+| OS     | Versions                           |
+|--------|------------------------------------|
+| Ubuntu | noble (24.04), resolute (26.04)    |
+| Debian | trixie (13)                        |
+| EL     | 9, 10                              |
 
 ## Role Variables
 
@@ -73,8 +73,7 @@ recursion since Ansible resolves the name against itself.
 
 | File              | Loaded for                  |
 |-------------------|-----------------------------|
-| `vars/jammy.yml`  | Ubuntu 22.04 (Jammy)        |
-| `vars/Ubuntu.yml` | All other Ubuntu releases   |
+| `vars/Ubuntu.yml` | All Ubuntu releases         |
 | `vars/Debian.yml` | All Debian releases         |
 | `vars/RedHat.yml` | All EL releases             |
 | `vars/main.yml`   | Fallback (empty)            |
