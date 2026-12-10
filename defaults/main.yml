@@ -1,4 +1,5 @@
 ---
 bootstrap_packages: []
 bootstrap_packages_extra: []
+bootstrap_fqdn: "{{ bootstrap_hostname }}.{{ bootstrap_domainname }}"
 sysctl_conf: {}
