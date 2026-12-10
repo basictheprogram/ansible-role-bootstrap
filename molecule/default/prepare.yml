@@ -30,3 +30,4 @@
         state: present
         install_recommends: false
         force_apt_get: true
+      when: ansible_facts['os_family'] == 'Debian'
