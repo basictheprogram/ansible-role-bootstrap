@@ -5,7 +5,7 @@ Items flagged during the ansible-sync-role sessions (2026-08-19 and
 from this list: deleting `tasks/eol.yml`, `tasks/docker.yml` and the
 empty `tasks/ubuntu.yml`, `templates/etc/timezone.j2`, the unused `ssh_*`
 and `end_of_life` variables and `vars/jammy.yml` (Ubuntu 22.04 support
-dropped), and wiring in `bootstrap_locale`. Added the `LICENSE`, the CI
+dropped), and wiring in `bootstrap_locale` (including generating it). Added the `LICENSE`, the CI
 workflow and Dependabot.
 
 ## Behavior changes made since the last release (call out when releasing)
@@ -33,11 +33,11 @@ workflow and Dependabot.
   already claimed. Previously omitting it failed in the `/etc/hosts`
   task. Consumers that set it are unaffected.
 * **`bootstrap_locale` is a new optional variable with no default.** On
-  Debian and Ubuntu, setting it writes `LANG=<value>` to
-  `/etc/default/locale`; unset leaves the locale alone, so existing hosts
-  are unchanged. The role does not generate the locale, so it must
-  already exist on the host. Decide later whether it should default to
-  something (for example `en_US.UTF-8`); a default would rewrite
+  Debian and Ubuntu, setting it installs the `locales` package,
+  generates the locale and writes `LANG=<value>` to `/etc/default/locale`;
+  unset leaves the locale alone, so existing hosts are unchanged. Decide
+  later whether it should default to something (for example
+  `en_US.UTF-8`); a default would install `locales` and rewrite
   `/etc/default/locale` on every existing host.
 
 ## Decide later

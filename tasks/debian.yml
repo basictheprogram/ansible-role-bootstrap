@@ -50,6 +50,26 @@
     - cloud_cfg.stat.exists
   tags: bootstrap
 
+# locale_gen edits /etc/locale.gen and runs locale-gen, both from the
+# locales package, which minimal images do not ship.
+- name: Install locales (apt)
+  ansible.builtin.apt:
+    name: locales
+    state: present
+    install_recommends: false
+    force_apt_get: true
+  when:
+    - bootstrap_locale is defined
+  tags: bootstrap
+
+- name: Generate the locale
+  community.general.locale_gen:
+    name: "{{ bootstrap_locale }}"
+    state: present
+  when:
+    - bootstrap_locale is defined
+  tags: bootstrap
+
 - name: Set the default locale
   ansible.builtin.template:
     src: etc/default/locale.j2

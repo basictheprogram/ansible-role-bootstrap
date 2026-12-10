@@ -35,10 +35,11 @@ argument_specs:
         type: str
         required: false
         description: >
-          Locale written to /etc/default/locale as LANG on Debian and
-          Ubuntu hosts (e.g. "en_US.UTF-8"). When unset, the role leaves
-          the locale alone. The locale must already be generated on the
-          host; the role does not run locale-gen. Ignored on EL.
+          Locale to generate and make the default on Debian and Ubuntu
+          hosts (e.g. "en_US.UTF-8"). The role installs the locales
+          package, generates the locale with community.general.locale_gen
+          and writes LANG to /etc/default/locale. When unset, the role
+          leaves the locale alone. Ignored on EL.
 
       bootstrap_packages:
         type: list

@@ -146,9 +146,9 @@ with details in `TODO.md`:
 * Required from the consumer: `bootstrap_hostname`, `bootstrap_domainname`
   and `bootstrap_timezone`. `bootstrap_fqdn` defaults to
   `bootstrap_hostname.bootstrap_domainname` and may be overridden.
-* Optional `bootstrap_locale` (Debian and Ubuntu only) writes `LANG=` to
-  `/etc/default/locale`; unset leaves the locale alone. The locale must
-  already be generated on the host.
+* Optional `bootstrap_locale` (Debian and Ubuntu only) installs `locales`,
+  generates the locale with `community.general.locale_gen` and writes
+  `LANG=` to `/etc/default/locale`; unset leaves the locale alone.
 * Add packages with `bootstrap_packages_extra`. Setting
   `bootstrap_packages` replaces the OS defaults from `vars/`, and it must
   never reference itself (infinite template recursion).

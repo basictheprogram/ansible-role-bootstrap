@@ -44,8 +44,9 @@ bootstrap_timezone: "America/Chicago"
 Optional variables:
 
 ```yaml
-# Debian and Ubuntu only: written to /etc/default/locale as LANG. When unset
-# the locale is left alone. The locale must already be generated on the host.
+# Debian and Ubuntu only: installs the locales package, generates this locale
+# and writes it to /etc/default/locale as LANG. When unset the locale is left
+# alone.
 bootstrap_locale: "en_US.UTF-8"
 
 bootstrap_etc_hosts:
@@ -87,7 +88,7 @@ recursion since Ansible resolves the name against itself.
    entries have `hostname` and `address` keys
 3. **Set hostname** — via `ansible.builtin.hostname`
 4. **OS family tasks** — `debian.yml` or `redhat.yml`; installs packages,
-   handles cloud-init tweaks, sets the default locale when
+   handles cloud-init tweaks, generates and sets the default locale when
    `bootstrap_locale` is set, sets python3 alternatives (Debian/Ubuntu),
    applies sysctl (Debian)
 5. **Set timezone** — via `community.general.timezone`

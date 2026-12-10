@@ -47,6 +47,7 @@ mock_modules:
   # collections are not installed there.
   - ansible.posix.sysctl
   - community.general.alternatives
+  - community.general.locale_gen
   - community.general.timezone
   - community.docker.docker_compose_v2
   - community.docker.docker_container
