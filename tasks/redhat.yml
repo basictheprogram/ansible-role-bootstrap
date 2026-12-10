@@ -18,5 +18,5 @@
     name: "{{ bootstrap_packages }}"
     state: "present"
   notify:
-    - python3
+    - Python3
   tags: bootstrap
