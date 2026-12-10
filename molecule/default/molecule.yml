@@ -11,6 +11,7 @@ platforms:
   # Ubuntu
   - name: ubuntu-noble
     image: "geerlingguy/docker-ubuntu2404-ansible:latest"
+    hostname: "bootstrap.molecule.test"
     cgroupns_mode: host
     command: ""
     volumes:
@@ -20,6 +21,7 @@ platforms:
 
   - name: ubuntu-resolute
     image: "geerlingguy/docker-ubuntu2604-ansible:latest"
+    hostname: "bootstrap.molecule.test"
     cgroupns_mode: host
     command: ""
     volumes:
@@ -30,6 +32,7 @@ platforms:
   # Debian
   - name: debian-trixie
     image: "geerlingguy/docker-debian13-ansible:latest"
+    hostname: "bootstrap.molecule.test"
     cgroupns_mode: host
     command: ""
     volumes:
@@ -40,6 +43,7 @@ platforms:
   # EL
   - name: el-9
     image: "geerlingguy/docker-rockylinux9-ansible:latest"
+    hostname: "bootstrap.molecule.test"
     cgroupns_mode: host
     command: ""
     volumes:
@@ -49,6 +53,7 @@ platforms:
 
   - name: el-10
     image: "geerlingguy/docker-rockylinux10-ansible:latest"
+    hostname: "bootstrap.molecule.test"
     cgroupns_mode: host
     command: ""
     volumes:
