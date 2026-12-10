@@ -43,6 +43,11 @@ mock_roles:
   - jborean93.win_openssh
 
 mock_modules:
+  # Modules this role uses: CI lints with ansible-core only, so the
+  # collections are not installed there.
+  - ansible.posix.sysctl
+  - community.general.alternatives
+  - community.general.timezone
   - community.docker.docker_compose_v2
   - community.docker.docker_container
   - community.docker.docker_network
