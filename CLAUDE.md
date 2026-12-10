@@ -105,9 +105,7 @@ No DESIGN.md found — add one.
 Role-specific secret variable names:
 
 No secret variables detected. This role does not manage credentials,
-tokens, keys, or passwords directly. `ssh_host_keys_dir` and
-`ssh_host_rsa_key_size` in `vars/` match a `_key` name pattern but are a
-path and a size, not secrets.
+tokens, keys, or passwords directly.
 
 ### Commit scopes
 

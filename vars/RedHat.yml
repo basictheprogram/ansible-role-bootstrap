@@ -6,4 +6,3 @@ bootstrap_packages:
   - "traceroute"
   - "python3"
   - "openssh-server"
-end_of_life: false
