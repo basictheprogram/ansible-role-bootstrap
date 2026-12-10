@@ -31,6 +31,15 @@ argument_specs:
           Timezone name as accepted by community.general.timezone
           (e.g. "America/Chicago").
 
+      bootstrap_locale:
+        type: str
+        required: false
+        description: >
+          Locale written to /etc/default/locale as LANG on Debian and
+          Ubuntu hosts (e.g. "en_US.UTF-8"). When unset, the role leaves
+          the locale alone. The locale must already be generated on the
+          host; the role does not run locale-gen. Ignored on EL.
+
       bootstrap_packages:
         type: list
         elements: str
