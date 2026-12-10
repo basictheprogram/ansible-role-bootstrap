@@ -7,6 +7,16 @@
     quiet: true
   tags: bootstrap
 
+- name: Assert the OS family is supported
+  ansible.builtin.assert:
+    that:
+      - ansible_facts['os_family'] in ['Debian', 'RedHat']
+    fail_msg: >
+      realtime.bootstrap supports the Debian and RedHat OS families, found
+      {{ ansible_facts['os_family'] }}.
+    quiet: true
+  tags: bootstrap
+
 - name: Assert required variables are defined
   ansible.builtin.assert:
     that:
